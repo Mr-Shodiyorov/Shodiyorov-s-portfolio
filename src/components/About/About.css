@@ -1,0 +1,97 @@
+.about__left {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  color: white;
+  position: relative;
+}
+.about {
+  margin-bottom:100px;
+  padding-top: 100px;
+}
+.about__paragraph {
+  color: #a8a8a8;
+  font-size: 20px;
+  max-width: 600px;
+  line-height: 30px;
+}
+.about__title {
+  font-size: 50px;
+}
+.about__school {
+  color: rgb(49, 121, 215);
+  text-decoration: none;
+}
+.about__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.about__me {
+  max-width: 500px;
+  border-radius: 20px;
+  border: 3px solid #a8a8a8;
+}
+.about__white {
+  position: absolute;
+  width: 380px;
+  top: -150px;
+  left: 0;
+}
+.about__right {
+  position: relative;
+}
+.about__oval {
+  position: absolute;
+  width: 150px;
+  left: 50px;
+  top: -25px;
+}
+.about__oval2 {
+  position: absolute;
+  transform: rotate(90deg);
+  width: 150px;
+  left: -75px;
+  top: 150px;
+}
+@media only screen and (max-width: 1170px) {
+  .about__inner {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+  }
+}
+@media only screen and (max-width: 600px) {
+    .about__me{
+        max-width: 350px;
+    }
+    .about__paragraph{
+        font-size: 16px;
+        line-height: 20px;
+    }
+    .about__title{
+        font-size: 30px;
+    }
+
+}
+@media only screen and (max-width: 420px) {
+    .about__me{
+        max-width: 250px;
+    }
+    .about__paragraph{
+        font-size: 16px;
+        line-height: 20px;
+    }
+    .about__title{
+        font-size: 30px;
+    }
+    .about{
+        padding-top: 0;
+        margin-bottom: 50px;
+    }
+    .about__white{
+      width: 300px;
+    }
+}
+

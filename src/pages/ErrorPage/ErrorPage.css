@@ -1,0 +1,37 @@
+.error__inner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.error__title {
+    font-size: 80px;
+    color: white;
+}
+
+.error__text {
+    font-size: 30px;
+    text-align: center;
+    color: white;
+}
+
+.error__back {
+    padding: 15px 22px;
+    color: white;
+    background-color: #0E0E0F;
+    border: 2px solid #5B5B5B;
+    border-radius: 20px;
+    font-size: 17px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    margin-top: 10px;
+}
+
+.error__back:hover {
+    color: #0E0E0F;
+    background-color: white;
+    border: 2px solid #5B5B5B;
+}
