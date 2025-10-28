@@ -7,9 +7,21 @@ export default function Header() {
   function openHiddenList(el) {
     document.querySelector(".hidden__list").classList.toggle("add-flex");
   }
-  function hideList(){
+  function hideList() {
     document.querySelector(".hidden__list").classList.remove("add-flex");
   }
+
+  let count1 = 0;
+  window.onscroll = () => {
+    if (window.scrollY >= count1) {
+      document.querySelector("header").classList.add("hide");
+      count1 = window.scrollY;
+    } else {
+      document.querySelector("header").classList.remove("hide");
+      count1 = window.scrollY;
+    }
+  };
+
   return (
     <>
       <header>
@@ -49,22 +61,38 @@ export default function Header() {
               />
               <ul className="hidden__list">
                 <li className="header__item">
-                  <a onClick={hideList} href="#about" className="header__item-link">
+                  <a
+                    onClick={hideList}
+                    href="#about"
+                    className="header__item-link"
+                  >
                     About me
                   </a>
                 </li>
                 <li className="header__item">
-                  <a onClick={hideList} href="#skills" className="header__item-link">
+                  <a
+                    onClick={hideList}
+                    href="#skills"
+                    className="header__item-link"
+                  >
                     My skills
                   </a>
                 </li>
                 <li className="header__item">
-                  <a onClick={hideList} href="#projects" className="header__item-link">
+                  <a
+                    onClick={hideList}
+                    href="#projects"
+                    className="header__item-link"
+                  >
                     My Projects
                   </a>
                 </li>
                 <li className="header__item">
-                  <a onClick={hideList} href="#contact" className="header__contact-link">
+                  <a
+                    onClick={hideList}
+                    href="#contact"
+                    className="header__contact-link"
+                  >
                     <button className="header__contact-btn">Contact me</button>
                   </a>
                 </li>

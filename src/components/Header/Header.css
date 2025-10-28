@@ -1,5 +1,18 @@
 header{
     margin-bottom: 50px;
+    position: fixed;
+    top: 0;
+    right: 0;
+    background-color: #1A1A1A;
+    z-index: 100;
+    width: 100%;
+    transition: 0.3s ease;
+}
+.hide{
+    transform:translateY(-120px)
+}
+.hero{
+    padding-top: 120px;
 }
 .header__inner{
     padding: 25px 0;
