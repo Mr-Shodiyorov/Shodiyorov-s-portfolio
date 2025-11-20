@@ -4,7 +4,7 @@ import whiteShadow from "../../assets/white-shadow.png"
 export default function Hero() {
     return (
         <>
-            <section className="hero">
+            <section className="hero" id='main'>
                 <div className="container">
                     <div className="hero__inner">
                         <h2 className="hero__title">Welcome to My Portfolio <br />

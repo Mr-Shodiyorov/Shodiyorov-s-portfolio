@@ -1,56 +1,56 @@
 .home-projects {
-    padding: 80px 0;
-    color: #fff;
-    text-align: center;
+  padding: 80px 0;
+  color: #fff;
+  text-align: center;
 }
 
 .home-projects__header {
-    max-width: 750px;
-    margin: 0 auto 50px;
+  max-width: 750px;
+  margin: 0 auto 50px;
 }
-
+.home-projects__title {
+  font-family: "Stack Sans Notch", sans-serif;
+}
 .home-projects__header h2 {
-    font-size: 40px;
-    margin-bottom: 15px;
-    letter-spacing: 1px;
+  font-size: 40px;
+  margin-bottom: 15px;
+  letter-spacing: 1px;
 }
 
 .home-projects__header .intro-text {
-    font-size: 18px;
-    color: #d1d1d1;
-    line-height: 28px;
-    margin-bottom: 15px;
+  font-size: 18px;
+  color: #d1d1d1;
+  line-height: 28px;
+  margin-bottom: 15px;
 }
 
 .home-projects__header .highlight-text {
-    font-size: 16px;
-    color: #d1d1d1;
-    line-height: 26px;
-    font-weight: 500;
+  font-size: 16px;
+  color: #d1d1d1;
+  line-height: 26px;
+  font-weight: 500;
 }
 
 .view-all {
-    padding: 15px 22px;
-    color: white;
-    background-color: #0E0E0F;
-    border: 2px solid #5B5B5B;
-    border-radius: 20px;
-    font-size: 17px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    text-decoration: none;
+  padding: 15px 22px;
+  color: white;
+  background-color: #0e0e0f;
+  border: 2px solid #5b5b5b;
+  border-radius: 20px;
+  font-size: 17px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
 }
 
 .view-all:hover {
-    color: #0E0E0F;
-    background-color: white;
-    border: 2px solid #5B5B5B;
+  color: #0e0e0f;
+  background-color: white;
+  border: 2px solid #5b5b5b;
 }
 
 @media (max-width: 768px) {
-
-
-    .home-projects__header h2 {
-        font-size: 32px;
-    }
+  .home-projects__header h2 {
+    font-size: 32px;
+  }
 }

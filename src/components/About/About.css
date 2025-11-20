@@ -17,6 +17,8 @@
 }
 .about__title {
   font-size: 50px;
+  font-family: "Stack Sans Notch", sans-serif;
+  
 }
 .about__school {
   color: rgb(49, 121, 215);

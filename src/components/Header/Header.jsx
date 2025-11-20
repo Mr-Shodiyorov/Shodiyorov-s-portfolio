@@ -26,7 +26,7 @@ export default function Header() {
     <>
       <header>
         <div className="container">
-          <div id="main" className="header__inner">
+          <div className="header__inner">
             <a href="#main" className="header__logo-link">
               <img className="main-logo" src={mainLogo} alt="" />
             </a>

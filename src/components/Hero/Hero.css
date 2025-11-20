@@ -43,7 +43,7 @@
 .white-shadow{
     position: absolute;
     width: 600px;
-    top: -50px;
+    top: 0px;
     right: 0;
 }
 .hero{

@@ -7,7 +7,7 @@ export default function Music() {
       <section className="home-projects">
         <div className="container">
           <div className="home-projects__header">
-            <h2>My Spotify Vibes</h2>
+            <h2 className="home-projects__title">My Spotify Vibes</h2>
             <p className="intro-text">
               Music is my daily fuel. Here are the tracks and playlists that
               inspire me while I’m coding, designing, and building projects.
