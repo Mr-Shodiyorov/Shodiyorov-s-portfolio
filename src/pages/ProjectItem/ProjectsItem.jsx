@@ -1,38 +1,89 @@
-// src/pages/ProjectDetail.jsx
 import { useParams, Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import projects from "../../project-data";
-import "./ProjectsItem.css"
+import "./ProjectsItem.css";
+
 export default function ProjectItem() {
   const { id } = useParams();
   const Project = projects.find((item) => item.id === Number(id));
 
+  if (!Project) return <div>Project not found</div>;
+
   return (
-    <section className="project-detail">
+    <motion.section 
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.5 }}
+      className="project-detail"
+    >
       <div className="container">
         <div className="project__top">
-          <img src={Project.image} alt={Project.title} className="project-detail__image" />
-          <div className="project__content">
+          <motion.img 
+            initial={{ x: -50, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            transition={{ delay: 0.2, duration: 0.6 }}
+            src={Project.image} 
+            alt={Project.title} 
+            className="project-detail__image" 
+          />
+          <motion.div 
+            initial={{ x: 50, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            transition={{ delay: 0.3, duration: 0.6 }}
+            className="project__content"
+          >
             <h2>{Project.title}</h2>
             <p>{Project.fullDesc}</p>
-          </div>
+          </motion.div>
         </div>
-        <div className="project-tech">
+
+        <motion.div 
+          initial={{ y: 30, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.5 }}
+          className="project-tech"
+        >
           <h4>Technologies Used:</h4>
           <ul>
             {Project.tech.map((t, index) => (
-              <li key={index}>{t}</li>
+              <motion.li 
+                key={index}
+                initial={{ opacity: 0, scale: 0.5 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.6 + (index * 0.1) }}
+              >
+                {t}
+              </motion.li>
             ))}
           </ul>
-        </div>
+        </motion.div>
 
-        <div className="project-links">
-          <a href={Project.liveLink} target="_blank" rel="noopener noreferrer" className="btn primary">
+        <motion.div 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.8 }}
+          className="project-links"
+        >
+          <motion.a 
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            href={Project.liveLink} 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="btn primary"
+          >
             View this project
-          </a>
-        </div>
+          </motion.a>
+        </motion.div>
 
-        <Link to="/projects" className="btn back-btn">Back to Projects</Link>
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1 }}
+        >
+          <Link to="/projects" className="btn back-btn">Back to Projects</Link>
+        </motion.div>
       </div>
-    </section>
+    </motion.section>
   );
 }

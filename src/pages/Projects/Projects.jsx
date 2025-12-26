@@ -1,32 +1,84 @@
-import React from 'react'
+import React from "react";
+import { motion } from "framer-motion";
 import projects from "../../project-data.js";
-import { Link } from 'react-router-dom';
-import "./Projects.css"
-
+import { Link } from "react-router-dom";
+import "./Projects.css";
 
 export default function Projects() {
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.15,
+      },
+    },
+  };
+
+  const cardVariants = {
+    hidden: { opacity: 0, scale: 0.9, y: 20 },
+    visible: {
+      opacity: 1,
+      scale: 1,
+      y: 0,
+      transition: { duration: 0.5, ease: "easeOut" },
+    },
+  };
+
   return (
     <>
       <section className="projects">
         <div className="container">
-          <h2 className="section-title">My Projects</h2>
-          <div className='section-link'>
-            <Link className='error__back' to="/">Back to home page</Link > 
-          </div>
+          <motion.h2
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="section-title"
+          >
+            My Projects
+          </motion.h2>
 
-          <ul className="project-grid">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="section-link"
+          >
+            <Link
+              className="error__back"
+              to="/"
+              onClick={() => {
+                setTimeout(() => {
+                  const element = document.getElementById("projects");
+                  if (element) element.scrollIntoView({ behavior: "smooth" });
+                }, 100);
+              }}
+            >
+              Back to home page
+            </Link>
+          </motion.div>
+
+          <motion.ul
+            className="project-grid"
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+          >
             {projects.map((project) => (
-              <li key={project.id} className="project-card">
+              <motion.li
+                key={project.id}
+                className="project-card"
+                variants={cardVariants}
+                whileHover={{ y: -10 }}
+              >
                 <Link to={`/projects/${project.id}`}>
                   <img src={project.image} alt={project.title} />
                   <h3>{project.title}</h3>
                   <p>{project.shortDesc}</p>
                 </Link>
-              </li>
+              </motion.li>
             ))}
-          </ul>
+          </motion.ul>
         </div>
       </section>
     </>
-  )
+  );
 }
