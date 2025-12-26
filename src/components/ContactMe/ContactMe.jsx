@@ -47,37 +47,51 @@ export default function ContactMe() {
             <motion.div className="contact__box" variants={childVariants}>
               <div className="contact__top">
                 <ul className="contact__list">
-                  <motion.li variants={childVariants} className="contact__item">
-                    <img className="contact__item-img" src={instagram} alt="" />
-                    <span className="con-span">Follow me on Instagram :</span>
+                  <motion.li variants={childVariants}>
                     <a
-                      target="_blank"
                       href="https://www.instagram.com/_sh_shodiyorov/"
-                      className="contact__social-links"
-                    >
-                      Instagram
-                    </a>
-                  </motion.li>
-                  <motion.li variants={childVariants} className="contact__item">
-                    <img className="contact__item-img" src={telegram} alt="" />
-                    <span className="con-span">Message me on Telegram :</span>
-                    <a
                       target="_blank"
-                      href="https://t.me/ryomenixx"
-                      className="contact__social-links"
+                      className="contact__item"
                     >
-                      Telegram
+                      <img
+                        className="contact__item-img"
+                        src={instagram}
+                        alt="Instagram"
+                      />
+                      <span className="con-span">Follow me on Instagram :</span>
+                      <span className="contact__social-links">Instagram</span>
                     </a>
                   </motion.li>
-                  <motion.li variants={childVariants} >
-                    <a href="https://github.com/Mr-Shodiyorov" target="_blank" className="contact__item">
-                      <img className="contact__item-img" src={github} alt="" />
+
+                  <motion.li variants={childVariants}>
+                    <a
+                      href="https://t.me/ryomenixx"
+                      target="_blank"
+                      className="contact__item"
+                    >
+                      <img
+                        className="contact__item-img"
+                        src={telegram}
+                        alt="Telegram"
+                      />
+                      <span className="con-span">Message me on Telegram :</span>
+                      <span className="contact__social-links">Telegram</span>
+                    </a>
+                  </motion.li>
+
+                  <motion.li variants={childVariants}>
+                    <a
+                      href="https://github.com/Mr-Shodiyorov"
+                      target="_blank"
+                      className="contact__item"
+                    >
+                      <img
+                        className="contact__item-img"
+                        src={github}
+                        alt="GitHub"
+                      />
                       <span className="con-span">View my work on GitHub :</span>
-                      <a
-                        className="contact__social-links"
-                      >
-                        GitHub
-                      </a>
+                      <span className="contact__social-links">GitHub</span>
                     </a>
                   </motion.li>
                 </ul>
