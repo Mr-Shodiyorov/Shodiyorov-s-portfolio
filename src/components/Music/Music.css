@@ -1,56 +1,108 @@
-.home-projects {
-  padding: 80px 0;
-  color: #fff;
+/* Music.css */
+.spotify-section {
+  padding: 100px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.spotify-card {
+  position: relative;
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 60px 40px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 40px;
+  backdrop-filter: blur(15px);
   text-align: center;
+  overflow: hidden;
 }
 
-.home-projects__header {
-  max-width: 750px;
-  margin: 0 auto 50px;
-}
-.home-projects__title {
-  font-family: "Stack Sans Notch", sans-serif;
-}
-.home-projects__header h2 {
-  font-size: 40px;
-  margin-bottom: 15px;
-  letter-spacing: 1px;
-}
-
-.home-projects__header .intro-text {
-  font-size: 18px;
-  color: #d1d1d1;
-  line-height: 28px;
-  margin-bottom: 15px;
+/* Orqa fondagi yashil nur */
+.spotify-decor {
+  position: absolute;
+  top: -50%;
+  left: -20%;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(29, 185, 84, 0.2) 0%, transparent 70%);
+  filter: blur(50px);
+  z-index: 0;
 }
 
-.home-projects__header .highlight-text {
-  font-size: 16px;
-  color: #d1d1d1;
-  line-height: 26px;
-  font-weight: 500;
+.spotify-content {
+  position: relative;
+  z-index: 1;
 }
 
-.view-all {
-  padding: 15px 22px;
-  color: white;
-  background-color: #0e0e0f;
-  border: 2px solid #5b5b5b;
+.spotify-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  background: rgba(29, 185, 84, 0.15);
+  color: #1db954;
   border-radius: 20px;
-  font-size: 17px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 25px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
 }
 
-.view-all:hover {
-  color: #0e0e0f;
-  background-color: white;
-  border: 2px solid #5b5b5b;
+.spotify-title {
+  font-family: "Stack Sans Notch", sans-serif;
+  font-size: clamp(32px, 5vw, 48px);
+  color: #fff;
+  margin-bottom: 20px;
+  background: linear-gradient(90deg, #fff, #1db954);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.spotify-text {
+  font-size: 18px;
+  color: #b3b3b3;
+  line-height: 1.6;
+  max-width: 600px;
+  margin: 0 auto 40px;
+}
+
+.spotify-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 35px;
+  background-color: #1db954;
+  color: #000;
+  border-radius: 50px;
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 10px 30px rgba(29, 185, 84, 0.3);
+}
+
+.play-icon {
+  font-size: 14px;
+  background: rgba(0, 0, 0, 0.1);
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.spotify-btn:hover {
+  background-color: #1ed760;
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(29, 185, 84, 0.5);
 }
 
 @media (max-width: 768px) {
-  .home-projects__header h2 {
-    font-size: 32px;
+  .spotify-card {
+    padding: 40px 20px;
+    margin: 0 15px;
   }
 }
