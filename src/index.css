@@ -25,3 +25,6 @@ html {
   z-index: -1;
   width: 380px;
 }
+a{
+  text-decoration: none;
+}

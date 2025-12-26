@@ -1,106 +1,180 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import mainLogo from "../../assets/main-logo.svg";
 import burger from "../../assets/burger.png";
 import "./Header.css";
-import { Link } from "react-router-dom";
-export default function Header() {
-  function openHiddenList(el) {
-    document.querySelector(".hidden__list").classList.toggle("add-flex");
-  }
-  function hideList() {
-    document.querySelector(".hidden__list").classList.remove("add-flex");
-  }
 
-  let count1 = 0;
-  window.onscroll = () => {
-    if (window.scrollY >= count1) {
-      document.querySelector("header").classList.add("hide");
-      count1 = window.scrollY;
-    } else {
-      document.querySelector("header").classList.remove("hide");
-      count1 = window.scrollY;
-    }
+export default function Header() {
+  const [isVisible, setIsVisible] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const controlHeader = () => {
+      if (typeof window !== "undefined") {
+        if (window.scrollY > lastScrollY && window.scrollY > 80) {
+          setIsVisible(false);
+        } else {
+          setIsVisible(true);
+        }
+        setLastScrollY(window.scrollY);
+      }
+    };
+
+    window.addEventListener("scroll", controlHeader);
+    return () => window.removeEventListener("scroll", controlHeader);
+  }, [lastScrollY]);
+
+  const navVariants = {
+    hidden: { opacity: 0, y: -20 },
+    visible: (i) => ({
+      opacity: 1,
+      y: 0,
+      transition: { delay: i * 0.1 },
+    }),
   };
 
   return (
     <>
-      <header>
+      <motion.header
+        initial={{ y: 0 }}
+        animate={{ y: isVisible ? 0 : -100 }}
+        transition={{ duration: 0.3, ease: "easeInOut" }}
+        className="fixed-header"
+      >
         <div className="container">
           <div className="header__inner">
-            <a href="#main" className="header__logo-link">
-              <img className="main-logo" src={mainLogo} alt="" />
-            </a>
+            <motion.a
+              href="#main"
+              className="header__logo-link"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 1 }}
+            >
+              <img className="main-logo" src={mainLogo} alt="Logo" />
+            </motion.a>
+
             <div className="header__from-logo">
               <ul className="header__list">
-                <li className="header__item">
+                <motion.li
+                  className="header__item"
+                  custom={0}
+                  initial="hidden"
+                  animate="visible"
+                  variants={navVariants}
+                >
                   <a href="#about" className="header__item-link">
                     About me
                   </a>
-                </li>
-                <li className="header__item">
+                </motion.li>
+
+                <motion.li
+                  className="header__item"
+                  custom={1}
+                  initial="hidden"
+                  animate="visible"
+                  variants={navVariants}
+                >
                   <a href="#skills" className="header__item-link">
                     My skills
                   </a>
-                </li>
-                <li className="header__item">
+                </motion.li>
+
+                <motion.li
+                  className="header__item"
+                  custom={2}
+                  initial="hidden"
+                  animate="visible"
+                  variants={navVariants}
+                >
                   <a href="#projects" className="header__item-link">
                     My Projects
                   </a>
-                </li>
+                </motion.li>
               </ul>
-              <div className="header__contact-div">
+
+              <motion.div
+                className="header__contact-div"
+                initial={{ opacity: 0, scale: 0.5 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.5 }}
+              >
                 <a href="#contact" className="header__contact-link">
-                  <button className="header__contact-btn">Contact me</button>
+                  <motion.button
+                    className="header__contact-btn"
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                  >
+                    Contact me
+                  </motion.button>
                 </a>
-              </div>
+              </motion.div>
+
               <img
                 src={burger}
-                alt=""
+                alt="Menu"
                 className="burger-btn"
-                onClick={openHiddenList}
+                onClick={() => setIsMenuOpen(!isMenuOpen)}
               />
-              <ul className="hidden__list">
-                <li className="header__item">
-                  <a
-                    onClick={hideList}
-                    href="#about"
-                    className="header__item-link"
+              <AnimatePresence>
+                {isMenuOpen && (
+                  <motion.ul
+                    initial={{ x: "100%", opacity: 0 }}
+                    animate={{ x: 0, opacity: 1 }}
+                    exit={{ x: "100%", opacity: 0 }}
+                    transition={{
+                      type: "spring",
+                      stiffness: 100,
+                      damping: 20,
+                      duration: 0.2,
+                    }}
+                    className="hidden__list add-flex"
                   >
-                    About me
-                  </a>
-                </li>
-                <li className="header__item">
-                  <a
-                    onClick={hideList}
-                    href="#skills"
-                    className="header__item-link"
-                  >
-                    My skills
-                  </a>
-                </li>
-                <li className="header__item">
-                  <a
-                    onClick={hideList}
-                    href="#projects"
-                    className="header__item-link"
-                  >
-                    My Projects
-                  </a>
-                </li>
-                <li className="header__item">
-                  <a
-                    onClick={hideList}
-                    href="#contact"
-                    className="header__contact-link"
-                  >
-                    <button className="header__contact-btn">Contact me</button>
-                  </a>
-                </li>
-              </ul>
+                    <li className="header__item">
+                      <a
+                        onClick={() => setIsMenuOpen(false)}
+                        href="#about"
+                        className="header__item-link"
+                      >
+                        About me
+                      </a>
+                    </li>
+                    <li className="header__item">
+                      <a
+                        onClick={() => setIsMenuOpen(false)}
+                        href="#skills"
+                        className="header__item-link"
+                      >
+                        My skills
+                      </a>
+                    </li>
+                    <li className="header__item">
+                      <a
+                        onClick={() => setIsMenuOpen(false)}
+                        href="#projects"
+                        className="header__item-link"
+                      >
+                        My Projects
+                      </a>
+                    </li>
+                    <li className="header__item">
+                      <a
+                        onClick={() => setIsMenuOpen(false)}
+                        href="#contact"
+                        className="header__contact-link"
+                      >
+                        <button className="header__contact-btn">
+                          Contact me
+                        </button>
+                      </a>
+                    </li>
+                  </motion.ul>
+                )}
+              </AnimatePresence>
             </div>
           </div>
         </div>
-      </header>
+      </motion.header>
     </>
   );
 }
