@@ -1,57 +1,101 @@
-.home-projects {
-    padding: 80px 0;
-    color: #fff;
+.projects-showcase {
+    padding: 120px 0;
+    background-color: transparent;
+}
+
+.showcase-card {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    background: #0a0a0b;
+    border: 1px solid #1f1f21;
+    border-radius: 40px;
+    padding: 80px 40px;
+    overflow: hidden;
     text-align: center;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
 }
 
-.home-projects__header {
-    max-width: 750px;
-    margin: 0 auto 50px;
+/* Orqa fondagi yashirin nur effekti */
+.glow-effect {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.03) 0%, transparent 50%);
+    pointer-events: none;
 }
 
-.home-projects__header h2 {
-    font-size: 40px;
-    margin-bottom: 15px;
-    letter-spacing: 1px;
-  font-family: "Stack Sans Notch", sans-serif;
+.section-badge {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #555;
+    margin-bottom: 20px;
+    display: block;
 }
 
-.home-projects__header .intro-text {
-    font-size: 18px;
-    color: #d1d1d1;
-    line-height: 28px;
-    margin-bottom: 15px;
+.showcase-title {
+    font-family: "Stack Sans Notch", sans-serif;
+    font-size: 52px;
+    margin-bottom: 25px;
+    color: #fff;
+    font-weight: 700;
 }
 
-.home-projects__header .highlight-text {
+.showcase-text {
+    font-size: 20px;
+    color: #a0a0a0;
+    line-height: 1.6;
+    max-width: 650px;
+    margin: 0 auto 30px;
+}
+
+.showcase-divider {
+    width: 60px;
+    height: 2px;
+    background: #fff;
+    margin: 30px auto;
+    opacity: 0.2;
+}
+
+.showcase-subtext {
     font-size: 16px;
-    color: #d1d1d1;
-    line-height: 26px;
-    font-weight: 500;
+    color: #666;
+    font-style: italic;
+    margin-bottom: 40px;
 }
 
-.view-all {
-    padding: 15px 22px;
-    color: white;
-    background-color: #0E0E0F;
-    border: 2px solid #5B5B5B;
-    border-radius: 20px;
-    font-size: 17px;
-    cursor: pointer;
-    transition: all 0.3s ease;
+.modern-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 45px;
+    background: #fff;
+    color: #000;
+    border-radius: 100px;
+    font-size: 18px;
+    font-weight: 600;
     text-decoration: none;
+    transition: all 0.3s ease;
 }
 
-.view-all:hover {
-    color: #0E0E0F;
-    background-color: white;
-    border: 2px solid #5B5B5B;
+.modern-link:hover {
+    background: #e0e0e0;
+    box-shadow: 0 10px 25px rgba(255, 255, 255, 0.1);
 }
 
 @media (max-width: 768px) {
-
-
-    .home-projects__header h2 {
-        font-size: 32px;
+    .showcase-card {
+        padding: 50px 20px;
+        margin: 0 15px;
+        border-radius: 30px;
+    }
+    .showcase-title {
+        font-size: 36px;
+    }
+    .showcase-text {
+        font-size: 17px;
     }
 }

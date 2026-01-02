@@ -8,21 +8,21 @@ import github from "../../assets/github.svg";
 
 export default function ContactMe() {
   const revealVariants = {
-    hidden: { y: 150, opacity: 0 },
+    hidden: { y: 50, opacity: 0 },
     visible: {
       y: 0,
       opacity: 1,
       transition: {
-        duration: 0.2,
+        duration: 0.1,
         ease: "easeOut",
         when: "beforeChildren",
-        staggerChildren: 0.2,
+        staggerChildren: 0.1,
       },
     },
   };
 
   const childVariants = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { opacity: 0, y: 15 }, 
     visible: { opacity: 1, y: 0 },
   };
 
