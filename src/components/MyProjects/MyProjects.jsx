@@ -14,11 +14,10 @@ export default function MyProjects() {
           viewport={{ once: true }}
           transition={{ duration: 0.8, ease: "circOut" }}
         >
-          {/* Orqa fondagi harakatlanuvchi nur */}
           <div className="glow-effect"></div>
 
           <div className="showcase-content">
-            <motion.span 
+            <motion.span
               className="section-badge"
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
@@ -28,7 +27,7 @@ export default function MyProjects() {
             </motion.span>
 
             <h2 className="showcase-title">My Projects</h2>
-            
+
             <p className="showcase-text">
               Over the past months, I’ve been building different types of
               websites and web applications to improve my skills and gain
@@ -47,7 +46,7 @@ export default function MyProjects() {
               whileTap={{ scale: 0.95 }}
             >
               <Link to="/projects" className="modern-link">
-                View Gallery 
+                View Gallery
                 <motion.span
                   animate={{ x: [0, 5, 0] }}
                   transition={{ repeat: Infinity, duration: 1.5 }}

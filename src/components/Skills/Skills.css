@@ -1,77 +1,141 @@
 .skills {
-    padding: 60px 0;
-    background: #1A1A1A;
-    color: #fff;
-    margin-bottom: 50px;
+  padding: 60px 0;
+  background: #1a1a1a;
+  color: #fff;
+  margin-bottom: 50px;
 }
 
 .skills__inner {
-    text-align: center;
-    position: relative;
+  text-align: center;
+  position: relative;
 }
 
 .skills__title {
-    font-size: 2rem;
-    margin-bottom: 10px;
-    color: #fff;
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: #fff;
   font-family: "Stack Sans Notch", sans-serif;
-    
 }
 
 .skills__subtitle {
-    max-width: 600px;
-    text-align: center;
-    color: #ccc;
-    font-size: 1rem;
-    margin-bottom: 40px;
+  max-width: 600px;
+  text-align: center;
+  color: #ccc;
+  font-size: 1rem;
+  margin-bottom: 40px;
 }
 
 .skills__grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-    gap: 20px;
-    /* justify-items: center; */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 20px;
+  /* justify-items: center; */
 }
 
 .skill-card {
-    background: #262626;
-    padding: 20px;
-    border-radius: 10px;
-    transition: transform 0.3s ease, background 0.3s ease;
-    cursor: default;
+  background: #262626;
+  padding: 20px;
+  border-radius: 10px;
+  transition: transform 0.3s ease, background 0.3s ease;
+  cursor: default;
 }
 
 .skill-card:hover {
-    transform: translateY(-5px);
-    background: #333;
+  transform: translateY(-5px);
+  background: #333;
 }
 
 .skill-card img {
-    width: 50px;
-    height: 50px;
-    margin-bottom: 10px;
-    object-fit: contain;
+  width: 50px;
+  height: 50px;
+  margin-bottom: 10px;
+  object-fit: contain;
 }
 
 .skill-card span {
-    display: block;
-    font-size: 1rem;
-    color: #fff;
+  display: block;
+  font-size: 1rem;
+  color: #fff;
 }
 
 .logo {
-    width: 50px;
-    padding: 5px;
-    background-color: white;
-    border-radius: 10px;
+  width: 50px;
+  padding: 5px;
+  background-color: white;
+  border-radius: 10px;
 }
-.skills__content{
+.skills__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.skills__white-shadow {
+  width: 580px;
+  position: absolute;
+  top: -120px;
+  right: 50px;
+}
+.skills__white-shadow-2 {
+  width: 580px;
+  position: absolute;
+  top: 150px;
+  left: -100px;
+}
+
+@media (max-width: 550px) {
+  .skills__white-shadow-2 {
+    display: none;
+  }
+}
+
+
+
+/* procents */
+
+
+.skills__progress-container {
+    margin-top: 60px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Kompyuterda 2 ustun */
+    gap: 40px;
+    width: 100%;
+}
+
+.skill-progress-item {
+    width: 100%;
+}
+
+.skill-progress-info {
     display: flex;
-    flex-direction: column;
-    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    color: #fff;
 }
-.skills__white-shadow{
-    position: absolute;
-    top: -80px;
-    right: 100px;
+
+.skill-progress-name {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.skill-progress-bg {
+    width: 100%;
+    height: 8px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.skill-progress-fill {
+    height: 100%;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5); 
+}
+
+/* Mobil qurilmalar uchun */
+@media only screen and (max-width: 768px) {
+    .skills__progress-container {
+        grid-template-columns: 1fr; 
+        gap: 25px;
+    }
 }

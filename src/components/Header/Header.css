@@ -1,12 +1,15 @@
-header{
+header {
     margin-bottom: 50px;
     position: fixed;
     top: 0;
     right: 0;
-    background-color: #1A1A1A;
     z-index: 100;
     width: 100%;
     transition: 0.3s ease;
+    background-color: rgba(26, 26, 26, 0.75); 
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 .hide{
     transform:translateY(-120px)
@@ -63,22 +66,23 @@ header{
     display: none;
 }
 .hidden__list {
-  list-style: none;
-  position: absolute;
-  top: 90px;
-  right: 20px;
-  flex-direction: column;
-  gap: 20px;
-  background-color: #0E0E0F;
-  padding: 30px;
-  border-radius: 20px;
-  opacity: 0;
-  transform: translateY(-20px);
-  pointer-events: none;
-  transition: all 0.3s ease-in-out;
-  z-index: 1;
+    list-style: none;
+    position: absolute;
+    top: 90px;
+    right: 20px;
+    flex-direction: column;
+    gap: 20px;
+    background-color: rgba(14, 14, 15, 0.9); 
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 20px;
+    opacity: 0;
+    transform: translateY(-20px);
+    pointer-events: none;
+    transition: all 0.3s ease-in-out;
+    z-index: 1;
+    border: 1px solid rgba(255, 255, 255, 0.1);
 }
-
 
 
 .add-flex{

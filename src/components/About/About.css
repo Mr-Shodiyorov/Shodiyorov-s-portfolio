@@ -6,7 +6,7 @@
   position: relative;
 }
 .about {
-  margin-bottom:100px;
+  margin-bottom: 100px;
   padding-top: 100px;
 }
 .about__paragraph {
@@ -18,7 +18,6 @@
 .about__title {
   font-size: 50px;
   font-family: "Stack Sans Notch", sans-serif;
-  
 }
 .about__school {
   color: rgb(49, 121, 215);
@@ -36,7 +35,7 @@
 }
 .about__white {
   position: absolute;
-  width: 380px;
+  width: 580px;
   top: -150px;
   left: 0;
 }
@@ -56,6 +55,7 @@
   left: -75px;
   top: 150px;
 }
+
 @media only screen and (max-width: 1170px) {
   .about__inner {
     flex-direction: column;
@@ -65,35 +65,76 @@
   }
 }
 @media only screen and (max-width: 600px) {
-    .about__me{
-        max-width: 350px;
-    }
-    .about__paragraph{
-        font-size: 16px;
-        line-height: 20px;
-    }
-    .about__title{
-        font-size: 30px;
-    }
-
+  .about__me {
+    max-width: 350px;
+  }
+  .about__paragraph {
+    font-size: 16px;
+    line-height: 20px;
+  }
+  .about__title {
+    font-size: 30px;
+  }
+  .about__white {
+    width: 300px;
+  }
 }
 @media only screen and (max-width: 420px) {
-    .about__me{
-        max-width: 250px;
-    }
-    .about__paragraph{
-        font-size: 16px;
-        line-height: 20px;
-    }
-    .about__title{
-        font-size: 30px;
-    }
-    .about{
-        padding-top: 0;
-        margin-bottom: 50px;
-    }
-    .about__white{
-      width: 300px;
-    }
+  .about__me {
+    max-width: 250px;
+  }
+  .about__paragraph {
+    font-size: 16px;
+    line-height: 20px;
+  }
+  .about__title {
+    font-size: 30px;
+  }
+  .about {
+    padding-top: 0;
+    margin-bottom: 50px;
+  }
+  .about__white {
+    width: 300px;
+  }
 }
 
+/* Stats */
+
+.about__stats {
+  display: flex;
+  gap: 40px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-number {
+  font-size: 32px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 5px;
+
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.stat-label {
+  font-size: 14px;
+  color: #8e8e8e;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+@media only screen and (max-width: 600px) {
+  .about__stats {
+    gap: 20px;
+    justify-content: space-between;
+  }
+  .stat-number {
+    font-size: 24px;
+  }
+}
