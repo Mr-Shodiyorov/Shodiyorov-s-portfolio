@@ -7,6 +7,7 @@ import MyProjects from '../MyProjects/MyProjects'
 import ContactMe from '../ContactMe/ContactMe'
 import Music from '../Music/Music'
 import CursorBlur from '../CursonBlur/CursonBlur'
+import ScrollToTop from '../ScrollToTop/ScrollToTop'
 export default function Main() {
     return (
         <>
@@ -18,6 +19,8 @@ export default function Main() {
             <MyProjects/>
             <ContactMe/>
             <CursorBlur />
+            <ScrollToTop/>
         </>
+        
     )
 }
