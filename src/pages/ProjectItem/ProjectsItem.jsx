@@ -2,6 +2,7 @@ import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import projects from "../../project-data";
 import "./ProjectsItem.css";
+import CursorBlur from "../../components/CursonBlur/CursonBlur";
 
 export default function ProjectItem() {
   const { id } = useParams();
@@ -10,7 +11,7 @@ export default function ProjectItem() {
   if (!Project) return <div>Project not found</div>;
 
   return (
-    <motion.section 
+    <motion.section
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5 }}
@@ -18,15 +19,15 @@ export default function ProjectItem() {
     >
       <div className="container">
         <div className="project__top">
-          <motion.img 
+          <motion.img
             initial={{ x: -50, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
             transition={{ delay: 0.2, duration: 0.6 }}
-            src={Project.image} 
-            alt={Project.title} 
-            className="project-detail__image" 
+            src={Project.image}
+            alt={Project.title}
+            className="project-detail__image"
           />
-          <motion.div 
+          <motion.div
             initial={{ x: 50, opacity: 0 }}
             animate={{ x: 0, opacity: 1 }}
             transition={{ delay: 0.3, duration: 0.6 }}
@@ -37,7 +38,7 @@ export default function ProjectItem() {
           </motion.div>
         </div>
 
-        <motion.div 
+        <motion.div
           initial={{ y: 30, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.5 }}
@@ -46,11 +47,11 @@ export default function ProjectItem() {
           <h4>Technologies Used:</h4>
           <ul>
             {Project.tech.map((t, index) => (
-              <motion.li 
+              <motion.li
                 key={index}
                 initial={{ opacity: 0, scale: 0.5 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.6 + (index * 0.1) }}
+                transition={{ delay: 0.6 + index * 0.1 }}
               >
                 {t}
               </motion.li>
@@ -58,18 +59,18 @@ export default function ProjectItem() {
           </ul>
         </motion.div>
 
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.8 }}
           className="project-links"
         >
-          <motion.a 
+          <motion.a
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            href={Project.liveLink} 
-            target="_blank" 
-            rel="noopener noreferrer" 
+            href={Project.liveLink}
+            target="_blank"
+            rel="noopener noreferrer"
             className="btn primary"
           >
             View this project
@@ -81,9 +82,12 @@ export default function ProjectItem() {
           animate={{ opacity: 1 }}
           transition={{ delay: 1 }}
         >
-          <Link to="/projects" className="btn back-btn">Back to Projects</Link>
+          <Link to="/projects" className="btn back-btn">
+            Back to Projects
+          </Link>
         </motion.div>
       </div>
+      <CursorBlur />
     </motion.section>
   );
 }

@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import projects from "../../project-data.js";
 import { Link } from "react-router-dom";
 import "./Projects.css";
+import CursorBlur from "../../components/CursonBlur/CursonBlur.jsx";
 
 export default function Projects() {
   const containerVariants = {
@@ -79,6 +80,7 @@ export default function Projects() {
           </motion.ul>
         </div>
       </section>
+      <CursorBlur />
     </>
   );
 }

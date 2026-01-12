@@ -6,6 +6,7 @@ import Header from '../Header/Header'
 import MyProjects from '../MyProjects/MyProjects'
 import ContactMe from '../ContactMe/ContactMe'
 import Music from '../Music/Music'
+import CursorBlur from '../CursonBlur/CursonBlur'
 export default function Main() {
     return (
         <>
@@ -16,6 +17,7 @@ export default function Main() {
             <Skills />
             <MyProjects/>
             <ContactMe/>
+            <CursorBlur />
         </>
     )
 }
