@@ -1,6 +1,7 @@
 import project1 from "../src/assets/project-1.png";
 import project2 from "../src/assets/project-2.png";
 import project3 from "../src/assets/project-3.png";
+import project4 from "../src/assets/project-4.png";
 const projects = [
   {
     id: 1,
@@ -31,6 +32,16 @@ const projects = [
     image: project3,
     tech: ["React", "Tailwind CSS", "Netlify"],
     liveLink: "https://shop-co-clothes.netlify.app/",
+  },
+  {
+    id: 4,
+    title: "React Quiz",
+    shortDesc: "React Quiz App A dynamic, high-performance testing application built with React.js.",
+    fullDesc:
+      "The React Quiz App is a professional-grade web application designed to test technical knowledge through an interactive and time-bound interface. By moving away from standard useState patterns and utilizing a complex Reducer Pattern, the app ensures a predictable and scalable state machine for the entire quiz lifecycle.",
+    image: project4,
+    tech: ["React", "useReducer", "Netlify"],
+    liveLink: "https://new-react-quiz-app.netlify.app/",
   },
 ];
 export default projects;
