@@ -1,168 +1,169 @@
-.contact {
-  padding-top: 100px;
-}
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&display=swap');
 
-.contact__title {
-  font-size: 40px;
-  text-align: center;
-  color: white;
-  margin-bottom: 20px;
-  font-family: "Stack Sans Notch", sans-serif;
-
-}
-
-.contact__text {
-  text-align: center;
-  font-size: 25px;
-  color: #d1d1d1;
-  margin-bottom: 30px;
-}
-
-.contact__box {
-  padding: 30px 40px;
-  border-top-left-radius: 30px;
-  border-top-right-radius: 30px;
-  border-top: 2px solid white;
-  border-left: 2px solid white;
-  border-right: 2px solid white;
-  background-color: #0e0e0e;
-  padding-bottom: 0;
-}
-
-.contact__list {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 20px;
-  list-style: none;
-  width: 50%;
-  border-right: 2px solid white;
-}
-
-.contact__item {
-  max-width: 420px;
-  font-size: 20px;
-  color: white;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding-right: 20px;
-  transition: 0.3s all ease;
-  border-radius: 10px;
-}
-
-.contact__item:hover {
-  transform: translateY(-10px);
-  transform: translatex(5px);
-  background-color: white;
-  border-radius: 10px;
-  color: #0e0e0e;
-}
-
-.contact__social-links {
-  text-decoration: none;
-  color: rgb(81, 76, 216);
-}
-
-.contact__item-img {
-  width: 50px;
-  padding: 10px;
-  background-color: white;
-  border-radius: 10px;
-}
-
-.contact__email-box {
-  width: 50%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 0 30px;
-}
-
-.contact__email {
-  padding: 20px 30px;
-  font-size: 25px;
-  text-decoration: none;
-  color: white;
-  border: 2px solid white;
-  border-radius: 15px;
-  transition: 0.3s all ease;
-}
-
-.contact__email:hover {
-  color: #0e0e0e;
-  background-color: white;
-}
-
-.email__title {
-  text-align: center;
-  font-size: 25px;
-  color: white;
-  margin-bottom: 20px;
-}
-
-.contact__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-bottom: 40px;
-  border-bottom: 2px solid white;
-}
-
-.contact__bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  font-size: 20px;
-  padding: 20px 0;
+.contact-section {
+  padding: 120px 0 60px;
+  background: #050505;
   color: white;
   font-family: "Syne", sans-serif;
 }
-@media only screen and (max-width: 1000px) {
-  .contact__top {
-    flex-direction: column;
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  /* Ikkala tomonni bir xil balandlikda markazlashtiradi */
+  align-items: center; 
+}
+
+.section-title { font-size: 4rem; font-weight: 800; line-height: 1.1; margin-bottom: 15px; }
+.section-desc { color: #666; font-size: 1.1rem; margin-bottom: 40px; }
+
+/* FORM STYLES */
+.main-form { display: flex; flex-direction: column; gap: 20px; }
+
+.input-field input, .input-field textarea {
+  width: 100%;
+  background: #0f0f0f;
+  border: 1px solid #1a1a1a;
+  border-radius: 15px;
+  padding: 20px;
+  color: white;
+  font-family: "Syne", sans-serif;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.input-field input:focus, .input-field textarea:focus {
+  border-color: #fff;
+  background: #111;
+  outline: none;
+}
+
+.send-btn {
+  height: 65px;
+  background: #fff;
+  color: #000;
+  border-radius: 15px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  border: none;
+  cursor: pointer;
+  font-family: "Syne", sans-serif;
+}
+
+/* SOCIAL CARD - Rasmda ko'rsatilgan modern uslub */
+.social-card {
+  background: #0a0a0a;
+  border: 1px solid #151515;
+  padding: 50px;
+  border-radius: 40px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.card-title { font-size: 1.8rem; font-weight: 700; margin-bottom: 30px; }
+
+.social-links { display: flex; flex-direction: column; gap: 18px; }
+
+.social-box {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  background: #0f0f0f;
+  border-radius: 20px;
+  text-decoration: none;
+  color: white;
+  border: 1px solid #1a1a1a;
+}
+
+.icon-wrapper img {
+  width: 30px;
+  height: 30px;
+}
+
+.social-info span { font-weight: 700; font-size: 1.1rem; display: block; }
+.social-info small { color: #555; font-size: 0.9rem; }
+
+.contact-footer-info {
+  margin-top: 40px;
+  padding-top: 30px;
+  border-top: 1px solid #151515;
+}
+
+.contact-footer-info p { font-size: 0.9rem; color: #444; margin-bottom: 8px; }
+.contact-footer-info a { color: #888; text-decoration: none; font-size: 1.1rem; }
+
+.bottom-copyright { margin-top: 100px; text-align: center; color: #222; font-size: 0.9rem; }
+
+/* --- RESPONSIVE DESIGN --- */
+
+/* Planshetlar uchun (1024px dan kichik) */
+@media (max-width: 1024px) {
+  .contact-grid {
+    grid-template-columns: 1fr; /* Ustma-ust qilish */
+    gap: 40px;
   }
-  .contact__list {
-    border-right: none;
-    padding-bottom: 30px;
-    border-bottom: 2px solid white;
+  
+  .section-title {
+    font-size: 3rem;
+    text-align: center;
   }
-  .contact__email-box {
-    padding-top: 20px;
-  }
-  .contact__list {
-    width: 70%;
-  }
-  .contact__email-box {
-    width: 100%;
+
+  .section-desc {
+    text-align: center;
   }
 }
-@media only screen and (max-width: 580px) {
-  .con-span {
-    display: none;
+
+/* Mobil telefonlar uchun (480px dan kichik) */
+@media (max-width: 480px) {
+  .contact-section {
+    padding: 60px 0 30px; /* Paddingni kamaytiramiz */
   }
-  .contact__item {
-    display: flex;
-    justify-content: center;
+
+  .section-title {
+    font-size: 2.2rem; /* Sarlavha sig'ishi uchun */
   }
-  .email__title {
-    font-size: 16px;
+
+  .social-card {
+    padding: 25px; /* Ichki bo'shliqni kichraytiramiz */
+    border-radius: 20px;
   }
-  .contact__email {
-    padding: 10px 20px;
-    font-size: 12px;
+
+  .social-box {
+    padding: 15px;
+    gap: 12px;
   }
-  .contact__bottom {
-    flex-direction: column;
-    gap: 10px;
+
+  .icon-wrapper img {
+    width: 24px; /* Ikonkalarni kichraytiramiz */
+    height: 24px;
+  }
+
+  .social-info span {
+    font-size: 0.95rem;
   }
 }
-@media only screen and (max-width: 380px) {
-  .contact__title {
-    font-size: 30px;
+
+/* Eng kichik ekranlar uchun (320px) */
+@media (max-width: 320px) {
+  .section-title {
+    font-size: 1.8rem;
   }
-  .contact__text {
-    font-size: 16px;
+
+  .section-desc {
+    font-size: 0.9rem;
+  }
+
+  .send-btn {
+    height: 55px; /* Tugmani biroz kichraytiramiz */
+    font-size: 1rem;
+  }
+
+  .social-card {
+    padding: 20px 15px;
+  }
+
+  .social-info small {
+    font-size: 0.75rem; /* Username kichikroq */
   }
 }

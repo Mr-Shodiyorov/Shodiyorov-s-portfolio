@@ -42,6 +42,6 @@ const projects = [
     image: project4,
     tech: ["React", "useReducer", "Netlify"],
     liveLink: "https://new-react-quiz-app.netlify.app/",
-  },
+  }
 ];
 export default projects;
