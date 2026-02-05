@@ -1,19 +1,21 @@
 import React from "react";
 import { motion } from "framer-motion";
-import Typewriter from 'typewriter-effect';
+import Typewriter from "typewriter-effect";
 import "./About.css";
 import me from "../../assets/me.png";
 import whiteShadow from "../../assets/white-shadow.png";
 import oval from "../../assets/oval.svg";
+import { useTranslation, Trans } from "react-i18next";
 
 export default function About() {
-  const titleText = "Who Am I?";
+  const { t, i18n } = useTranslation(); // i18n ob'ektini ham olamiz
+  const titleText = t("about.title");
   const typingSpeed = 2000 / titleText.length;
 
   const stats = [
-    { number: "1+", label: "Years Experience" },
-    { number: "10+", label: "Projects Completed" },
-    { number: "5+", label: "Clients Worldwide" }
+    { number: "1+", label: t("about.stats.experience") },
+    { number: "10+", label: t("about.stats.projects") },
+    { number: "5+", label: t("about.stats.clients") },
   ];
 
   const fadeLeft = {
@@ -38,7 +40,9 @@ export default function About() {
             variants={fadeLeft}
           >
             <h2 className="about__title">
+              {/* key={i18n.language} qo'shildi - til almashganda Typewriter yangilanadi */}
               <Typewriter
+                key={i18n.language}
                 options={{
                   autoStart: true,
                   loop: true,
@@ -56,21 +60,29 @@ export default function About() {
             </h2>
 
             <p className="about__paragraph">
-              Hi, I'm Shodiyorov Shodmuhammad. <br />
-              I'm a Front-End Developer who loves building modern and responsive
-              websites. <br />
-              I focus on writing clean and easy-to-understand code. <br />
-              I study at{" "}
-              <a target="_blank" href="https://school.pdp.uz/" className="about__school">
+              <Trans i18nKey="about.description">
+                Hi, I'm Shodiyorov Shodmuhammad. <br />
+                I'm a Front-End Developer who loves building modern and
+                responsive websites. <br />
+                I focus on writing clean and easy-to-understand code. <br />I
+                study at
+              </Trans>
+              <a
+                target="_blank"
+                href="https://school.pdp.uz/"
+                className="about__school"
+              >
+                {" "}
                 PDP School
-              </a>.
+              </a>
+              .
             </p>
 
             {/* --- STATS SECTION --- */}
             <div className="about__stats">
               {stats.map((stat, index) => (
-                <motion.div 
-                  key={index} 
+                <motion.div
+                  key={index}
                   className="stat-item"
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -83,7 +95,7 @@ export default function About() {
               ))}
             </div>
             {/* ---------------------- */}
-            
+
             <motion.img
               src={whiteShadow}
               alt=""

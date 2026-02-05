@@ -1,8 +1,9 @@
 import React from "react";
 import { motion } from "framer-motion";
 import "./Skills.css";
+import { useTranslation } from "react-i18next";
 
-// Assets import (O'zingizdagi yo'llar bo'yicha)
+// Assets import
 import html from "../../assets/html.svg";
 import css from "../../assets/css.svg";
 import javascript from "../../assets/javascript.svg";
@@ -12,41 +13,42 @@ import github from "../../assets/github.svg";
 import whiteShadow from "../../assets/white-shadow.png";
 
 export default function Skills() {
-  // Massivga percentage (foiz) qiymatlarini qo'shdik
+  const { t } = useTranslation();
+
   const skillsData = [
     {
       img: html,
-      name: "HTML5",
+      name: t("SkillLang.items.html"),
       percentage: 95,
       url: "https://developer.mozilla.org/en-US/docs/Web/HTML",
     },
     {
       img: css,
-      name: "CSS3",
+      name: t("SkillLang.items.css"),
       percentage: 90,
       url: "https://developer.mozilla.org/en-US/docs/Web/CSS",
     },
     {
       img: javascript,
-      name: "JavaScript",
+      name: t("SkillLang.items.js"),
       percentage: 85,
       url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
     },
     { 
       img: react, 
-      name: "React", 
+      name: t("SkillLang.items.react"), 
       percentage: 80, 
       url: "https://react.dev/" 
     },
     {
       img: typescript,
-      name: "TypeScript",
+      name: t("SkillLang.items.ts"),
       percentage: 92,
       url: "https://www.typescriptlang.org/",
     },
     { 
       img: github, 
-      name: "GitHub", 
+      name: t("SkillLang.items.github"), 
       percentage: 80, 
       url: "https://github.com/" 
     },
@@ -75,7 +77,6 @@ export default function Skills() {
       <div className="container">
         <div className="skills__inner">
           
-          {/* Sarlavha qismi */}
           <motion.div
             className="skills__content"
             initial={{ opacity: 0, x: -30 }}
@@ -83,14 +84,10 @@ export default function Skills() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="skills__title">My Skills</h2>
-            <p className="skills__subtitle">
-              Technologies and tools I use to build modern, responsive
-              websites that look good and work well on all devices.
-            </p>
+            <h2 className="skills__title">{t("SkillLang.title")}</h2>
+            <p className="skills__subtitle">{t("SkillLang.subtitle")}</p>
           </motion.div>
 
-          {/* 1-QISM: Iconli kartochkalar */}
           <motion.div
             className="skills__grid"
             variants={containerVariants}
@@ -121,7 +118,6 @@ export default function Skills() {
             ))}
           </motion.div>
 
-          {/* 2-QISM: Foizli Progress Barlar (Ikki ustunli) */}
           <div className="skills__progress-container">
             {skillsData.map((skill, index) => (
               <div key={`${index}-${skill.name}`} className="skill-progress-item">
@@ -142,7 +138,6 @@ export default function Skills() {
             ))}
           </div>
 
-          {/* Orqa fondagi White Shadow effektlari */}
           <motion.img
             src={whiteShadow}
             className="skills__white-shadow"

@@ -8,8 +8,11 @@ import reactIcon from "../../assets/React-Dark.svg";
 import jsIcon from "../../assets/JavaScript.svg";
 import htmlIcon from "../../assets/HTML.svg";
 import cssIcon from "../../assets/CSS.svg"; // CSS qo'shildi
+import { useTranslation } from "react-i18next";
 
 export default function Hero() {
+  const { t } = useTranslation();
+  
   return (
     <section className="hero" id="main">
       {/* Suzib yuruvchi ikonalar - mustaqil joylashuv */}
@@ -54,8 +57,8 @@ export default function Hero() {
               repeatType: "reverse",
             }}
           >
-            Welcome to My Portfolio <br />
-            Turning ideas into beautiful.
+            {t("hero.welcome")} <br />
+            {t("hero.subtitle")}
           </motion.h2>
 
           <motion.a
@@ -64,7 +67,7 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <button className="hero__btn">About me →</button>
+            <button className="hero__btn">{t("hero.button")} →</button>
           </motion.a>
 
           {/* Fon uchun oq soya */}

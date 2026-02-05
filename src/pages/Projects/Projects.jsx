@@ -4,8 +4,11 @@ import projects from "../../project-data.js";
 import { Link } from "react-router-dom";
 import "./Projects.css";
 import CursorBlur from "../../components/CursonBlur/CursonBlur.jsx";
+import { useTranslation } from "react-i18next";
 
 export default function Projects() {
+  const { t } = useTranslation();
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -35,7 +38,7 @@ export default function Projects() {
             animate={{ opacity: 1, y: 0 }}
             className="section-title"
           >
-            My Projects
+            {t("projectsPage.title")}
           </motion.h2>
 
           <motion.div
@@ -53,7 +56,7 @@ export default function Projects() {
                 }, 100);
               }}
             >
-              Back to home page
+              {t("projectsPage.back")}
             </Link>
           </motion.div>
 

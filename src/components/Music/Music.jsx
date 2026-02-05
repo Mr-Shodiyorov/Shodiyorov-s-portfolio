@@ -1,8 +1,14 @@
 import React from "react";
 import { motion } from "framer-motion";
 import "./Music.css";
+import { useTranslation } from "react-i18next";
 
 export default function Music() {
+  const { t } = useTranslation();
+
+  // To'lqin ustunlari uchun massiv
+  const waveBars = Array.from({ length: 15 });
+
   return (
     <section className="spotify-section">
       <div className="container">
@@ -16,19 +22,34 @@ export default function Music() {
           <div className="spotify-decor"></div>
           
           <div className="spotify-content">
+            {/* Musiqa to'lqini (Visualizer) */}
+            <div className="music-waves">
+              {waveBars.map((_, i) => (
+                <motion.span
+                  key={i}
+                  animate={{
+                    height: [10, 30, 15, 35, 10], // Balandlik o'zgarishi
+                  }}
+                  transition={{
+                    duration: 0.5 + Math.random() * 0.5, // Har biriga turlicha tezlik
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
+                />
+              ))}
+            </div>
+
             <motion.div 
               className="spotify-badge"
               animate={{ opacity: [0.5, 1, 0.5] }}
               transition={{ repeat: Infinity, duration: 2 }}
             >
-              Currently Playing
+              {t("music.badge")}
             </motion.div>
             
-            <h2 className="spotify-title">My Spotify Vibes</h2>
+            <h2 className="spotify-title">{t("music.title")}</h2>
             <p className="spotify-text">
-              Music is my daily fuel. Here are the tracks and playlists that
-              inspire me while I’m coding, designing, and building projects.
-              Tune in and feel the vibe with me!
+              {t("music.text")}
             </p>
 
             <motion.div
@@ -42,7 +63,7 @@ export default function Music() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <span className="play-icon">▶</span> Listen on Spotify
+                <span className="play-icon">▶</span> {t("music.button")}
               </a>
             </motion.div>
           </div>

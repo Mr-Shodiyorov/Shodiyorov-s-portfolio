@@ -18,7 +18,7 @@ export default function Main() {
             <Skills />
             <MyProjects/>
             <ContactMe/>
-            <CursorBlur />
+            {/* <CursorBlur /> */}
             <ScrollToTop/>
         </>
         

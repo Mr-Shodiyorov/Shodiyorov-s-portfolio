@@ -3,12 +3,14 @@ import { motion } from "framer-motion";
 import projects from "../../project-data";
 import "./ProjectsItem.css";
 import CursorBlur from "../../components/CursonBlur/CursonBlur";
+import { useTranslation } from "react-i18next";
 
 export default function ProjectItem() {
+  const { t } = useTranslation();
   const { id } = useParams();
   const Project = projects.find((item) => item.id === Number(id));
 
-  if (!Project) return <div>Project not found</div>;
+  if (!Project) return <div>{t("projectItem.notFound")}</div>;
 
   return (
     <motion.section
@@ -44,7 +46,7 @@ export default function ProjectItem() {
           transition={{ delay: 0.5 }}
           className="project-tech"
         >
-          <h4>Technologies Used:</h4>
+          <h4>{t("projectItem.techTitle")}</h4>
           <ul>
             {Project.tech.map((t, index) => (
               <motion.li
@@ -73,7 +75,7 @@ export default function ProjectItem() {
             rel="noopener noreferrer"
             className="btn primary"
           >
-            View this project
+            {t("projectItem.viewBtn")}
           </motion.a>
         </motion.div>
 
@@ -83,7 +85,7 @@ export default function ProjectItem() {
           transition={{ delay: 1 }}
         >
           <Link to="/projects" className="btn back-btn">
-            Back to Projects
+            {t("projectItem.backBtn")}
           </Link>
         </motion.div>
       </div>

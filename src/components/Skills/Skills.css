@@ -26,17 +26,20 @@
 }
 
 .skills__grid {
+  position: relative; 
+  z-index: 20; 
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
   gap: 20px;
-  /* justify-items: center; */
 }
 
 .skill-card {
   background: #262626;
   padding: 20px;
   border-radius: 10px;
-  transition: transform 0.3s ease, background 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease;
   cursor: default;
 }
 
@@ -69,73 +72,74 @@
   flex-direction: column;
   align-items: center;
 }
-.skills__white-shadow {
-  width: 580px;
+.skills__white-shadow,
+.skills__white-shadow-2 {
   position: absolute;
+  z-index: 1;        
+  width: 580px;
+  pointer-events: none;
+}
+
+.skills__white-shadow {
   top: -120px;
   right: 50px;
 }
+
 .skills__white-shadow-2 {
-  width: 580px;
-  position: absolute;
   top: 150px;
   left: -100px;
 }
-
 @media (max-width: 550px) {
   .skills__white-shadow-2 {
     display: none;
   }
 }
 
-
-
 /* procents */
 
-
 .skills__progress-container {
-    margin-top: 60px;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr); /* Kompyuterda 2 ustun */
-    gap: 40px;
-    width: 100%;
+  margin-top: 60px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* Kompyuterda 2 ustun */
+  gap: 40px;
+  width: 100%;
 }
 
 .skill-progress-item {
-    width: 100%;
+  width: 100%;
 }
 
 .skill-progress-info {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 10px;
-    color: #fff;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  color: #fff;
 }
 
 .skill-progress-name {
-    font-size: 16px;
-    font-weight: 500;
+  font-size: 16px;
+  font-weight: 500;
 }
 
 .skill-progress-bg {
-    width: 100%;
-    height: 8px;
-    background-color: rgba(255, 255, 255, 0.1);
-    border-radius: 10px;
-    overflow: hidden;
+  width: 100%;
+  height: 8px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
 }
 
 .skill-progress-fill {
-    height: 100%;
-    background-color: #fff;
-    border-radius: 10px;
-    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5); 
+  height: 100%;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
 }
 
 /* Mobil qurilmalar uchun */
 @media only screen and (max-width: 768px) {
-    .skills__progress-container {
-        grid-template-columns: 1fr; 
-        gap: 25px;
-    }
+  .skills__progress-container {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
 }

@@ -1,0 +1,73 @@
+{
+  "Headerabout": "Men haqimda",
+  "skills": "Ko'nikmalarim",
+  "projects": "Loyihalarim",
+  "contact": "Aloqa",
+  "hero": {
+    "welcome": "Portfolio saytimga xush kelibsiz",
+    "subtitle": "G'oyalarni go'zallikka aylantiraman.",
+    "button": "Men haqimda"
+  },
+  "about": {
+    "title": "Men kimman?",
+    "description": "Salom, men Shodiyorov Shodmuhammad. <br /> Men zamonaviy va moslashuvchan veb-saytlar yaratishni yaxshi ko'radigan Front-End dasturchiman. <br /> Toza va tushunarli kod yozishga e'tibor qarataman. <br /> Men o'qiyman:",
+    "stats": {
+      "experience": "Yillik tajriba",
+      "projects": "Tugallangan loyihalar",
+      "clients": "Butun dunyodagi mijozlar"
+    }
+  },
+  "music": {
+    "badge": "Hozir tinglanmoqda",
+    "title": "Mening Spotify kayfiyatim",
+    "text": "Musiqa — mening kundalik quvvatim. Bu yerda kod yozish, dizayn va loyihalar yaratish jarayonida meni ilhomlantiradigan treklar va pleylistlar to'plangan. Men bilan birga zavq oling!",
+    "button": "Spotify-da tinglash"
+  },
+  "SkillLang": {
+    "title": "Mening mahoratlarim",
+    "subtitle": "Zamonaviy, moslashuvchan va barcha qurilmalarda yaxshi ishlaydigan veb-saytlar yaratishda foydalanadigan texnologiyalarim.",
+    "items": {
+      "html": "HTML5",
+      "css": "CSS3",
+      "js": "JavaScript",
+      "react": "React",
+      "ts": "TypeScript",
+      "github": "GitHub"
+    }
+  },
+  "myProjects": {
+    "badge": "Tanlangan ishlar",
+    "title": "Mening loyihalarim",
+    "text": "O'tgan oylar davomida men o'z mahoratimni oshirish va real tajriba orttirish uchun turli xil veb-saytlar va ilovalar yaratdim.",
+    "subtext": "G'oyalarni funksional va foydalanuvchiga qulay veb-saytlarga aylantiraman.",
+    "button": "Galereyani ko'rish"
+  },
+  "myContact": {
+    "title": "Bog'lanish",
+    "desc": "Loyihangiz bormi? Menga xabar qoldiring.",
+    "namePlaceholder": "To'liq ismingiz",
+    "emailPlaceholder": "Email manzilingiz",
+    "msgPlaceholder": "Xabaringiz...",
+    "sendBtn": "Xabarni yuborish",
+    "success": "Xabar yuborildi! ✅",
+    "error": "Xatolik yuz berdi! ❌",
+    "socialTitle": "Ijtimoiy tarmoqlar",
+    "directEmail": "To'g'ridan-to'g'ri email",
+    "rights": "Barcha huquqlar himoyalangan."
+  },
+  "errorPage": {
+    "title": "404 XATOLIK",
+    "text": "Nimadir xato ketdi, bu sahifa topilmadi. <br /> Buning uchun uzr so'raymiz :)",
+    "back": "Bosh sahifaga qaytish"
+  },
+  "projectsPage": {
+    "title": "Mening loyihalarim",
+    "back": "Bosh sahifaga qaytish"
+  },
+  "projectItem": {
+    "notFound": "Loyiha topilmadi",
+    "techTitle": "Ishlatilgan texnologiyalar:",
+    "viewBtn": "Loyihani ko'rish",
+    "backBtn": "Loyihalarga qaytish"
+  }
+}

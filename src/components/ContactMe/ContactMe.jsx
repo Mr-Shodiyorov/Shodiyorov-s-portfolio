@@ -2,12 +2,14 @@ import React, { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
 import "./ContactMe.css";
+import { useTranslation } from "react-i18next";
 
 import instagram from "../../assets/instagram.svg";
 import telegram from "../../assets/telegram.svg";
 import github from "../../assets/github.svg";
 
 export default function ContactMe() {
+  const { t } = useTranslation();
   const form = useRef();
   const [status, setStatus] = useState("");
 
@@ -31,7 +33,6 @@ export default function ContactMe() {
   const sendEmail = (e) => {
     e.preventDefault();
 
-
     emailjs
       .sendForm(
         "service_7g0ucee",
@@ -41,15 +42,12 @@ export default function ContactMe() {
       )
       .then(
         (result) => {
-          console.log("SUCCESS!", result.status, result.text);
-          setStatus("Message sent! ✅");
+          setStatus(t("myContact.success"));
           e.target.reset();
         },
         (error) => {
           console.error("FAILED...", error);
-          // Agar bu yerda "The user_id parameter is required" desa, demak Public Key xato.
-          // Agar "The service_id parameter is required" desa, Service ID xato.
-          setStatus(`Error: ${error.text} ❌`);
+          setStatus(`${t("myContact.error")} (${error.text})`);
         },
       );
   };
@@ -69,9 +67,9 @@ export default function ContactMe() {
             variants={itemVariants}
             className="contact-form-container"
           >
-            <h2 className="section-title">Get in Touch</h2>
+            <h2 className="section-title">{t("myContact.title")}</h2>
             <p className="section-desc">
-              Have a project in mind? Drop me a message.
+              {t("myContact.desc")}
             </p>
 
             <form ref={form} onSubmit={sendEmail} className="main-form">
@@ -79,7 +77,7 @@ export default function ContactMe() {
                 <input
                   type="text"
                   name="user_name"
-                  placeholder="Full Name"
+                  placeholder={t("myContact.namePlaceholder")}
                   required
                 />
               </div>
@@ -87,14 +85,14 @@ export default function ContactMe() {
                 <input
                   type="email"
                   name="user_email"
-                  placeholder="Email Address"
+                  placeholder={t("myContact.emailPlaceholder")}
                   required
                 />
               </div>
               <div className="input-field">
                 <textarea
                   name="message"
-                  placeholder="Your Message..."
+                  placeholder={t("myContact.msgPlaceholder")}
                   rows="6"
                   required
                 />
@@ -104,7 +102,7 @@ export default function ContactMe() {
                 whileTap={{ scale: 0.98 }}
                 className="send-btn"
               >
-                Send Message
+                {t("myContact.sendBtn")}
               </motion.button>
               {status && <p className="status-text">{status}</p>}
             </form>
@@ -113,7 +111,7 @@ export default function ContactMe() {
           {/* RIGHT: SOCIAL CARD */}
           <motion.div variants={itemVariants} className="social-card-wrapper">
             <div className="social-card">
-              <h3 className="card-title">Social Media</h3>
+              <h3 className="card-title">{t("myContact.socialTitle")}</h3>
               <div className="social-links">
                 {[
                   {
@@ -154,7 +152,7 @@ export default function ContactMe() {
                 ))}
               </div>
               <div className="contact-footer-info">
-                <p>Direct Email</p>
+                <p>{t("myContact.directEmail")}</p>
                 <a href="mailto:sh.muhammad.itn1@gmail.com">
                   sh.muhammad.itn1@gmail.com
                 </a>
@@ -164,7 +162,7 @@ export default function ContactMe() {
         </motion.div>
 
         <div className="bottom-copyright">
-          <p>© 2026 Shodiyorov Sh. All rights reserved.</p>
+          <p>© 2026 Shodiyorov Sh. {t("myContact.rights")}</p>
         </div>
       </div>
     </footer>

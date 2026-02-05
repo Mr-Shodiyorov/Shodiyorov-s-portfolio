@@ -2,9 +2,10 @@
   position: relative;
   overflow: hidden;
   margin-bottom: 30px;
-  min-height: 90vh; /* Bo'shliqni to'ldirish uchun balandroq qildik */
+  min-height: 90vh; 
   display: flex;
   align-items: center;
+  padding-top: 150px;
 }
 
 .hero__inner {

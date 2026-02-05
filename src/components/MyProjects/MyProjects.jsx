@@ -2,8 +2,11 @@ import React from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import "./MyProjects.css";
+import { useTranslation } from "react-i18next";
 
 export default function MyProjects() {
+  const { t } = useTranslation();
+
   return (
     <section id="projects" className="projects-showcase">
       <div className="container">
@@ -23,21 +26,19 @@ export default function MyProjects() {
               whileInView={{ opacity: 1 }}
               transition={{ delay: 0.5 }}
             >
-              Selected Works
+              {t("myProjects.badge")}
             </motion.span>
 
-            <h2 className="showcase-title">My Projects</h2>
+            <h2 className="showcase-title">{t("myProjects.title")}</h2>
 
             <p className="showcase-text">
-              Over the past months, I’ve been building different types of
-              websites and web applications to improve my skills and gain
-              real-world experience.
+              {t("myProjects.text")}
             </p>
 
             <div className="showcase-divider"></div>
 
             <p className="showcase-subtext">
-              Transforming ideas into functional, user-friendly websites.
+              {t("myProjects.subtext")}
             </p>
 
             <motion.div
@@ -46,7 +47,7 @@ export default function MyProjects() {
               whileTap={{ scale: 0.95 }}
             >
               <Link to="/projects" className="modern-link">
-                View Gallery
+                {t("myProjects.button")}
                 <motion.span
                   animate={{ x: [0, 5, 0] }}
                   transition={{ repeat: Infinity, duration: 1.5 }}

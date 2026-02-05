@@ -1,0 +1,73 @@
+{
+  "Headerabout": "About me",
+  "skills": "My skills",
+  "projects": "My Projects",
+  "contact": "Contact me",
+  "hero": {
+    "welcome": "Welcome to My Portfolio",
+    "subtitle": "Turning ideas into beautiful.",
+    "button": "About me"
+  },
+  "about": {
+    "title": "Who Am I?",
+    "description": "Hi, I'm Shodiyorov Shodmuhammad. <br /> I'm a Front-End Developer who loves building modern and responsive websites. <br /> I focus on writing clean and easy-to-understand code. <br /> I study at",
+    "stats": {
+      "experience": "Years Experience",
+      "projects": "Projects Completed",
+      "clients": "Clients Worldwide"
+    }
+  },
+  "music": {
+    "badge": "Currently Playing",
+    "title": "My Spotify Vibes",
+    "text": "Music is my daily fuel. Here are the tracks and playlists that inspire me while I’m coding, designing, and building projects. Tune in and feel the vibe with me!",
+    "button": "Listen on Spotify"
+  },
+  "SkillLang": {
+    "title": "My Skills",
+    "subtitle": "Technologies and tools I use to build modern, responsive websites that look good and work well on all devices.",
+    "items": {
+      "html": "HTML5",
+      "css": "CSS3",
+      "js": "JavaScript",
+      "react": "React",
+      "ts": "TypeScript",
+      "github": "GitHub"
+    }
+  },
+  "myProjects": {
+    "badge": "Selected Works",
+    "title": "My Projects",
+    "text": "Over the past months, I’ve been building different types of websites and web applications to improve my skills and gain real-world experience.",
+    "subtext": "Transforming ideas into functional, user-friendly websites.",
+    "button": "View Gallery"
+  },
+  "myContact": {
+    "title": "Get in Touch",
+    "desc": "Have a project in mind? Drop me a message.",
+    "namePlaceholder": "Full Name",
+    "emailPlaceholder": "Email Address",
+    "msgPlaceholder": "Your Message...",
+    "sendBtn": "Send Message",
+    "success": "Message sent! ✅",
+    "error": "Error occurred! ❌",
+    "socialTitle": "Social Media",
+    "directEmail": "Direct Email",
+    "rights": "All rights reserved."
+  },
+  "errorPage": {
+    "title": "404 ERROR",
+    "text": "Somehow, this page is not founded. <br /> Sorry for that :)",
+    "back": "Back to home page"
+  },
+  "projectsPage": {
+    "title": "My Projects",
+    "back": "Back to home page"
+  },
+  "projectItem": {
+    "notFound": "Project not found",
+    "techTitle": "Technologies Used:",
+    "viewBtn": "View this project",
+    "backBtn": "Back to Projects"
+  }
+}
