@@ -3,11 +3,14 @@ import { motion } from "framer-motion";
 import "./Hero.css";
 import whiteShadow from "../../assets/white-shadow.png";
 
+// LightRays import
+import LightRays from "../../component/LightRays";
+
 // Ikonkalar
 import reactIcon from "../../assets/React-Dark.svg";
 import jsIcon from "../../assets/JavaScript.svg";
 import htmlIcon from "../../assets/HTML.svg";
-import cssIcon from "../../assets/CSS.svg"; // CSS qo'shildi
+import cssIcon from "../../assets/CSS.svg"; 
 import { useTranslation } from "react-i18next";
 
 export default function Hero() {
@@ -15,7 +18,34 @@ export default function Hero() {
   
   return (
     <section className="hero" id="main">
-      {/* Suzib yuruvchi ikonalar - mustaqil joylashuv */}
+      
+      {/* 1. LIGHT RAYS - Eng pastki qavat */}
+      <div style={{ 
+        position: 'absolute', 
+        top: 0, 
+        left: 0, 
+        width: '100%', 
+        height: '100%', 
+        zIndex: 0,
+        pointerEvents: 'none'
+      }}>
+        <LightRays
+          raysOrigin="top-center"
+          raysColor="#ffffff"
+          raysSpeed={1}
+          lightSpread={0.8}
+          rayLength={3}
+          followMouse={true}
+          mouseInfluence={0.05}
+          noiseAmount={0}
+          distortion={0.2}
+          pulsating={true}
+          fadeDistance={1}
+          saturation={1}
+        />
+      </div>
+
+      {/* 2. IKONKALAR - Bular yana "hero" sectionga nisbatan absolute bo'ladi */}
       <motion.img
         src={reactIcon}
         className="f-icon i1"
@@ -41,37 +71,39 @@ export default function Hero() {
         transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
       />
 
-      <div className="container">
-        <div className="hero__inner">
-          <motion.h2
-            className="hero__title"
-            initial={{ opacity: 0.5, y: 30 }}
-            animate={{
-              opacity: 1,
-              y: [0, -10, 0], // To'lqinli harakat (past-baland)
-            }}
-            transition={{
-              duration: 3,
-              ease: "easeInOut",
-              repeat: Infinity, // To'xtovsiz qimirlashi uchun
-              repeatType: "reverse",
-            }}
-          >
-            {t("hero.welcome")} <br />
-            {t("hero.subtitle")}
-          </motion.h2>
+      {/* 3. ASOSIY MATN QAVATI */}
+      <div style={{ position: 'relative', zIndex: 1, width: '100%' }}>
+        <div className="container">
+          <div className="hero__inner">
+            <motion.h2
+              className="hero__title"
+              initial={{ opacity: 0.5, y: 30 }}
+              animate={{
+                opacity: 1,
+                y: [0, -10, 0],
+              }}
+              transition={{
+                duration: 3,
+                ease: "easeInOut",
+                repeat: Infinity,
+                repeatType: "reverse",
+              }}
+            >
+              {t("hero.welcome")} <br />
+              {t("hero.subtitle")}
+            </motion.h2>
 
-          <motion.a
-            href="#about"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-          >
-            <button className="hero__btn">{t("hero.button")} →</button>
-          </motion.a>
+            <motion.a
+              href="#about"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+            >
+              <button className="hero__btn">{t("hero.button")} →</button>
+            </motion.a>
 
-          {/* Fon uchun oq soya */}
-          <img src={whiteShadow} alt="" className="white-shadow" />
+            <img src={whiteShadow} alt="" className="white-shadow" style={{ opacity: 0.3 }} />
+          </div>
         </div>
       </div>
     </section>
