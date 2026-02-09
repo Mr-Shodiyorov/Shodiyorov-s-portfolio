@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useTranslation } from "react-i18next"; // i18n hook
+import { useTranslation } from "react-i18next";
 import mainLogo from "../../assets/main-logo.svg";
-import burger from "../../assets/burger.png";
 import "./Header.css";
 
 export default function Header() {
@@ -11,7 +10,6 @@ export default function Header() {
   const [lastScrollY, setLastScrollY] = useState(0);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  // Tilni o'zgartirish funksiyasi
   const changeLanguage = (lng) => {
     i18n.changeLanguage(lng);
   };
@@ -21,25 +19,16 @@ export default function Header() {
       if (typeof window !== "undefined") {
         if (window.scrollY > lastScrollY && window.scrollY > 80) {
           setIsVisible(false);
+          setIsMenuOpen(false);
         } else {
           setIsVisible(true);
         }
         setLastScrollY(window.scrollY);
       }
     };
-
     window.addEventListener("scroll", controlHeader);
     return () => window.removeEventListener("scroll", controlHeader);
   }, [lastScrollY]);
-
-  const navVariants = {
-    hidden: { opacity: 0, y: -20 },
-    visible: (i) => ({
-      opacity: 1,
-      y: 0,
-      transition: { delay: i * 0.1 },
-    }),
-  };
 
   return (
     <>
@@ -51,18 +40,11 @@ export default function Header() {
       >
         <div className="container">
           <div className="header__inner">
-            <motion.a
-              href="#main"
-              className="header__logo-link"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 1 }}
-            >
+            <a href="#main" className="header__logo-link">
               <img className="main-logo" src={mainLogo} alt="Logo" />
-            </motion.a>
+            </a>
 
             <div className="header__from-logo">
-              {/* Tilni tanlash selectori */}
               <select 
                 className="lang-select" 
                 onChange={(e) => changeLanguage(e.target.value)}
@@ -74,119 +56,54 @@ export default function Header() {
               </select>
 
               <ul className="header__list">
-                <motion.li
-                  className="header__item"
-                  custom={0}
-                  initial="hidden"
-                  animate="visible"
-                  variants={navVariants}
-                >
-                  <a href="#about" className="header__item-link">
-                    {t("Headerabout")}
-                  </a>
-                </motion.li>
-
-                <motion.li
-                  className="header__item"
-                  custom={1}
-                  initial="hidden"
-                  animate="visible"
-                  variants={navVariants}
-                >
-                  <a href="#skills" className="header__item-link">
-                    {t("skills")}
-                  </a>
-                </motion.li>
-
-                <motion.li
-                  className="header__item"
-                  custom={2}
-                  initial="hidden"
-                  animate="visible"
-                  variants={navVariants}
-                >
-                  <a href="#projects" className="header__item-link">
-                    {t("projects")}
-                  </a>
-                </motion.li>
+                <li><a href="#about" className="header__item-link">{t("Headerabout")}</a></li>
+                <li><a href="#skills" className="header__item-link">{t("skills")}</a></li>
+                <li><a href="#projects" className="header__item-link">{t("projects")}</a></li>
               </ul>
 
-              <motion.div
-                className="header__contact-div"
-                initial={{ opacity: 0, scale: 0.5 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.5 }}
-              >
+              <div className="header__contact-div">
                 <a href="#contact" className="header__contact-link">
-                  <motion.button
-                    className="header__contact-btn"
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    {t("contact")}
-                  </motion.button>
+                  <button className="header__contact-btn">{t("contact")}</button>
                 </a>
-              </motion.div>
+              </div>
 
-              <img
-                src={burger}
-                alt="Menu"
-                className="burger-btn"
+              {/* Burger Button */}
+              <div 
+                className={`burger-icon ${isMenuOpen ? "open" : ""}`} 
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-              />
+              >
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+
               <AnimatePresence>
                 {isMenuOpen && (
-                  <motion.ul
-                    initial={{ x: "100%", opacity: 0 }}
-                    animate={{ x: 0, opacity: 1 }}
-                    exit={{ x: "100%", opacity: 0 }}
-                    transition={{
-                      type: "spring",
-                      stiffness: 100,
-                      damping: 20,
-                      duration: 0.2,
-                    }}
-                    className="hidden__list add-flex"
-                  >
-                    <li className="header__item">
-                      <a
-                        onClick={() => setIsMenuOpen(false)}
-                        href="#about"
-                        className="header__item-link"
-                      >
-                        {t("Headerabout")}
-                      </a>
-                    </li>
-                    <li className="header__item">
-                      <a
-                        onClick={() => setIsMenuOpen(false)}
-                        href="#skills"
-                        className="header__item-link"
-                      >
-                        {t("skills")}
-                      </a>
-                    </li>
-                    <li className="header__item">
-                      <a
-                        onClick={() => setIsMenuOpen(false)}
-                        href="#projects"
-                        className="header__item-link"
-                      >
-                        {t("projects")}
-                      </a>
-                    </li>
-                    <li className="header__item">
-                      <a
-                        onClick={() => setIsMenuOpen(false)}
-                        href="#contact"
-                        className="header__contact-link"
-                      >
-                        <button className="header__contact-btn">
-                          {t("contact")}
-                        </button>
-                      </a>
-                    </li>
-                  </motion.ul>
+                  <>
+                    <motion.div 
+                      className="menu-overlay" 
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      onClick={() => setIsMenuOpen(false)}
+                    />
+                    <motion.ul
+                      initial={{ x: "100%" }}
+                      animate={{ x: 0 }}
+                      exit={{ x: "100%" }}
+                      transition={{ type: "tween", duration: 0.3 }}
+                      className="hidden__list"
+                    >
+                      <li><a onClick={() => setIsMenuOpen(false)} href="#about">{t("Headerabout")}</a></li>
+                      <li><a onClick={() => setIsMenuOpen(false)} href="#skills">{t("skills")}</a></li>
+                      <li><a onClick={() => setIsMenuOpen(false)} href="#projects">{t("projects")}</a></li>
+                      <li>
+                        <a onClick={() => setIsMenuOpen(false)} href="#contact">
+                          <button className="header__contact-btn">{t("contact")}</button>
+                        </a>
+                      </li>
+                    </motion.ul>
+                  </>
                 )}
               </AnimatePresence>
             </div>

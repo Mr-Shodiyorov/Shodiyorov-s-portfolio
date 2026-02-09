@@ -1,14 +1,11 @@
-header {
-    margin-bottom: 50px;
+.fixed-header {
     position: fixed;
     top: 0;
     right: 0;
-    z-index: 1000; /* Shadowlardan baland bo'lishi uchun */
+    z-index: 1000;
     width: 100%;
-    transition: 0.3s ease;
-    background-color: rgba(26, 26, 26, 0.75); 
+    background-color: rgba(26, 26, 26, 0.8); 
     backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
@@ -22,7 +19,7 @@ header {
 .header__from-logo {
     display: flex;
     align-items: center;
-    gap: 70px;
+    gap: 40px;
 }
 
 .header__list {
@@ -32,106 +29,105 @@ header {
     list-style: none;
 }
 
-/* --- SELECT STILE (Yangi dizayn) --- */
 .lang-select {
     background-color: #0E0E0F;
     color: white;
     border: 2px solid #5B5B5B;
-    padding: 8px 12px;
-    border-radius: 12px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    font-size: 14px;
     cursor: pointer;
-    outline: none;
-    font-size: 15px;
-    transition: all 0.3s ease;
-}
-
-.lang-select:hover {
-    border-color: white;
 }
 
 .header__item-link {
     text-decoration: none;
     color: #8E8E8E;
-    transition: all 0.3s ease;
+    transition: 0.3s;
 }
 
-.header__item-link:hover {
-    color: #ffffff;
-}
+.header__item-link:hover { color: #fff; }
 
 .header__contact-btn {
-    padding: 15px 22px;
+    padding: 15px 25px;
     color: white;
     background-color: #0E0E0F;
     border: 2px solid #5B5B5B;
     border-radius: 20px;
-    font-size: 17px;
+    font-size: 16px;
     cursor: pointer;
-    transition: all 0.3s ease;
 }
 
-.header__contact-btn:hover {
-    color: #0E0E0F;
-    background-color: white;
-    border: 2px solid #5B5B5B;
-}
-
-.burger-btn {
-    max-width: 50px;
-    border-radius: 10px;
+/* --- BURGER ICON --- */
+.burger-icon {
+    width: 25px;
+    height: 18px;
     display: none;
-}
-
-/* --- RESPONSIVE TUZATISH --- */
-@media only screen and (max-width: 1100px) {
-    .header__from-logo {
-        gap: 30px; /* Masofani biroz kamaytirdik, lekin elementlar kichraymadi */
-    }
-    .header__list {
-        gap: 25px;
-    }
-}
-
-@media only screen and (max-width: 930px) {
-    .burger-btn {
-        display: block;
-    }
-    .header__list, .header__contact-div {
-        display: none;
-    }
-    .header__from-logo {
-        gap: 30px;
-    }
-}
-
-@media only screen and (max-width: 440px) {
-    .main-logo {
-        max-width: 200px; /* Logo o'ta kichik bo'lib ketmasligi uchun */
-    }
-    .header__inner {
-        padding: 20px 0;
-    }
-}
-
-/* Mobil menyu (AnimatePresence uchun) */
-.hidden__list {
-    list-style: none;
-    position: absolute;
-    top: 90px;
-    right: 20px;
     flex-direction: column;
-    gap: 20px;
-    background-color: rgba(14, 14, 15, 0.95); 
-    backdrop-filter: blur(10px);
-    padding: 30px;
-    border-radius: 20px;
-    z-index: 1001;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    min-width: 200px;
+    justify-content: space-between;
+    cursor: pointer;
+    z-index: 1100;
 }
 
-.add-flex {
+.burger-icon span {
+    width: 100%;
+    height: 2px;
+    background: white;
+    transition: 0.3s;
+}
+
+.burger-icon.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.burger-icon.open span:nth-child(2) { opacity: 0; }
+.burger-icon.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* --- MOBILE MENU --- */
+.menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0,0,0,0.6);
+    z-index: 1050;
+}
+
+.hidden__list {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 260px;
+    height: 100vh;
+    background: #0E0E0F;
+    padding: 80px 30px;
     display: flex;
-    justify-content: center;
-    align-items: center;
+    flex-direction: column;
+    gap: 25px;
+    z-index: 1060;
+    list-style: none;
+    border-left: 1px solid #333;
+}
+
+.hidden__list a {
+    color: #8E8E8E;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 990px) {
+    .burger-icon { display: flex; }
+    .header__list, .header__contact-div { display: none; }
+}
+
+@media (max-width: 520px) {
+    .header__from-logo { gap: 15px; }
+    .main-logo { max-width: 200px; }
+    .hidden__list { width: 100%; align-items: center; text-align: center; }
+}
+
+@media (max-width: 320px) {
+    .main-logo { max-width: 200px; }
+    .lang-select { padding: 4px 6px; font-size: 12px; }
+    .header__inner { padding: 12px 0; }
+    .burger-icon { width: 22px; }
 }

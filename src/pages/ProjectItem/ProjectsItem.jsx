@@ -1,3 +1,4 @@
+// ...existing code...
 import { useParams, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import projects from "../../project-data";
@@ -5,6 +6,8 @@ import "./ProjectsItem.css";
 import CursorBlur from "../../components/CursonBlur/CursonBlur";
 import { useTranslation } from "react-i18next";
 import ClickSpark from "@/component/ClickSpark";
+// added import — adjust path if your Aurora component is located elsewhere
+import Aurora from "../../component/Aurora";
 
 export default function ProjectItem() {
   const { t } = useTranslation();
@@ -29,6 +32,16 @@ export default function ProjectItem() {
         transition={{ duration: 0.5 }}
         className="project-detail"
       >
+        {/* Aurora background (absolute, behind content) */}
+        <div className="project-aurora-wrapper" aria-hidden="true">
+          <Aurora
+            colorStops={["#ffffff","#ffffff","#ffffff"]}
+            blend={0.39}
+            amplitude={1.0}
+            speed={1.4}
+          />
+        </div>
+
         <div className="container">
           <div className="project__top">
             <motion.img
@@ -104,3 +117,4 @@ export default function ProjectItem() {
     </ClickSpark>
   );
 }
+// ...existing code...

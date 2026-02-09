@@ -1,3 +1,4 @@
+// ...existing code...
 import React, { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
@@ -7,6 +8,8 @@ import { useTranslation } from "react-i18next";
 import instagram from "../../assets/instagram.svg";
 import telegram from "../../assets/telegram.svg";
 import github from "../../assets/github.svg";
+// added import — adjust path if your Particles component lives elsewhere
+import Particles from "../../component/Particles";
 
 export default function ContactMe() {
   const { t } = useTranslation();
@@ -55,6 +58,23 @@ export default function ContactMe() {
   return (
     <footer id="contact" className="contact-section">
       <div className="container">
+        {/* Particles background (absolute, behind content) */}
+        <div className="contact-particles-wrapper" aria-hidden="true">
+          <div style={{ width: "100%", height: "100%", position: "absolute" }}>
+            <Particles
+              particleColors={["#ffffff"]}
+              particleCount={200}
+              particleSpread={10}
+              speed={0.1}
+              particleBaseSize={100}
+              moveParticlesOnHover
+              alphaParticles={false}
+              disableRotation={false}
+              pixelRatio={1}
+            />
+          </div>
+        </div>
+
         <motion.div
           className="contact-grid"
           variants={containerVariants}

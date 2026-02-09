@@ -1,0 +1,49 @@
+.aurora-container {
+  width: 100%;
+  height: 100%;
+}
+
+
+/* ...existing code... */
+
+/* Ensure project section can host absolute background */
+.project-detail {
+  position: relative;
+  overflow: hidden;
+  min-height: 560px; /* adjust as needed */
+}
+
+/* Aurora wrapper — full cover, behind content, no pointer events */
+.project-aurora-wrapper {
+  position: absolute;
+  inset: 0; /* top:0; right:0; bottom:0; left:0; */
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
+/* Keep content above aurora */
+.project-detail .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* If Aurora renders an SVG/canvas that doesn't size automatically,
+   force it to cover the area */
+.project-aurora-wrapper > * {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Optional: slightly dim overlay so text pops over bright aurora */
+.project-detail::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.12), rgba(0,0,0,0.18));
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ...existing code... */

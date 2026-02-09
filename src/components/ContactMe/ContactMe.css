@@ -167,3 +167,30 @@
     font-size: 0.75rem; /* Username kichikroq */
   }
 }
+
+
+
+.contact-section {
+  position: relative; /* enable absolutely positioned background */
+  overflow: hidden;
+}
+
+/* particles wrapper sits behind content */
+.contact-particles-wrapper {
+  position: absolute;
+  inset: 0; /* top:0; right:0; bottom:0; left:0; */
+  z-index: 0;
+  pointer-events: none; /* allow interactions with form/social links */
+}
+
+/* ensure main content sits above particles */
+.contact-section .container {
+  position: relative;
+  z-index: 1;
+}
+
+/* If needed, restrict particle area height to match visible section.
+   Adjust min-height as desired (e.g. 600px) */
+.contact-section {
+  min-height: 600px;
+}
