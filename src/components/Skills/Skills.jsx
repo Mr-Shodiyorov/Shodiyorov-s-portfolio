@@ -34,11 +34,11 @@ export default function Skills() {
       percentage: 85,
       url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
     },
-    { 
-      img: react, 
-      name: t("SkillLang.items.react"), 
-      percentage: 80, 
-      url: "https://react.dev/" 
+    {
+      img: react,
+      name: t("SkillLang.items.react"),
+      percentage: 80,
+      url: "https://react.dev/",
     },
     {
       img: typescript,
@@ -46,37 +46,21 @@ export default function Skills() {
       percentage: 92,
       url: "https://www.typescriptlang.org/",
     },
-    { 
-      img: github, 
-      name: t("SkillLang.items.github"), 
-      percentage: 80, 
-      url: "https://github.com/" 
+    {
+      img: github,
+      name: t("SkillLang.items.github"),
+      percentage: 80,
+      url: "https://github.com/",
     },
   ];
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1 },
-    },
-  };
-
-  const cardVariants = {
-    hidden: { opacity: 0, scale: 0.8, y: 20 },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      y: 0,
-      transition: { type: "spring", stiffness: 260, damping: 20 },
-    },
-  };
+  // seamless loop uchun 2x qilib yuboramiz
+  const marqueeSkills = [...skillsData, ...skillsData, ...skillsData];
 
   return (
     <section id="skills" className="skills">
       <div className="container">
         <div className="skills__inner">
-          
           <motion.div
             className="skills__content"
             initial={{ opacity: 0, x: -30 }}
@@ -88,42 +72,45 @@ export default function Skills() {
             <p className="skills__subtitle">{t("SkillLang.subtitle")}</p>
           </motion.div>
 
-          <motion.div
-            className="skills__grid"
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-          >
-            {skillsData.map((skill, index) => (
-              <motion.a
-                key={index}
-                href={skill.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="skill-card"
-                variants={cardVariants}
-                whileHover={{ scale: 1.1, rotate: 2 }}
-                whileTap={{ scale: 0.95 }}
-                style={{
-                  textDecoration: "none",
-                  display: "flex",
-                  flexDirection: "column",
-                  alignItems: "center",
-                }}
-              >
-                <img className="logo" src={skill.img} alt={skill.name} />
-                <span>{skill.name}</span>
-              </motion.a>
-            ))}
-          </motion.div>
+          {/* ✅ LOOP MARQUEE */}
+          <div className="skills__marquee" aria-label="Skills marquee">
+            <motion.div
+              className="skills__track"
+              animate={{ x: ["0%", "-33.333%"] }}
+              transition={{
+                duration: 18, // tez-sekinligini shu bilan boshqarasan
+                ease: "linear",
+                repeat: Infinity,
+              }}
+            >
+              {marqueeSkills.map((skill, index) => (
+                <a
+                  key={`${index}-${skill.url}`}
+                  href={skill.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="skill-card skill-card--marquee"
+                  style={{ textDecoration: "none" }}
+                >
+                  <img className="logo" src={skill.img} alt={skill.name} />
+                  <span>{skill.name}</span>
+                </a>
+              ))}
+            </motion.div>
+          </div>
 
+          {/* ✅ PROGRESS (o'zingniki qoladi) */}
           <div className="skills__progress-container">
             {skillsData.map((skill, index) => (
-              <div key={`${index}-${skill.name}`} className="skill-progress-item">
+              <div
+                key={`${index}-${skill.name}`}
+                className="skill-progress-item"
+              >
                 <div className="skill-progress-info">
                   <span className="skill-progress-name">{skill.name}</span>
-                  <span className="skill-progress-number">{skill.percentage}%</span>
+                  <span className="skill-progress-number">
+                    {skill.percentage}%
+                  </span>
                 </div>
                 <div className="skill-progress-bg">
                   <motion.div
