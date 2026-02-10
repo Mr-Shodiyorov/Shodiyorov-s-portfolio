@@ -1,5 +1,5 @@
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import "./Skills.css";
 import { useTranslation } from "react-i18next";
 
@@ -14,51 +14,82 @@ import whiteShadow from "../../assets/white-shadow.png";
 
 export default function Skills() {
   const { t } = useTranslation();
+  const shouldReduceMotion = useReducedMotion();
 
-  const skillsData = [
-    {
-      img: html,
-      name: t("SkillLang.items.html"),
-      percentage: 95,
-      url: "https://developer.mozilla.org/en-US/docs/Web/HTML",
-    },
-    {
-      img: css,
-      name: t("SkillLang.items.css"),
-      percentage: 90,
-      url: "https://developer.mozilla.org/en-US/docs/Web/CSS",
-    },
-    {
-      img: javascript,
-      name: t("SkillLang.items.js"),
-      percentage: 85,
-      url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
-    },
-    {
-      img: react,
-      name: t("SkillLang.items.react"),
-      percentage: 80,
-      url: "https://react.dev/",
-    },
-    {
-      img: typescript,
-      name: t("SkillLang.items.ts"),
-      percentage: 92,
-      url: "https://www.typescriptlang.org/",
-    },
-    {
-      img: github,
-      name: t("SkillLang.items.github"),
-      percentage: 80,
-      url: "https://github.com/",
-    },
-  ];
+  const sectionRef = useRef(null);
+  const [isInView, setIsInView] = useState(false);
 
-  // seamless loop uchun 2x qilib yuboramiz
-  const marqueeSkills = [...skillsData, ...skillsData, ...skillsData];
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    const obs = new IntersectionObserver(
+      ([entry]) => setIsInView(entry.isIntersecting),
+      { threshold: 0.25 }
+    );
+
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  const allowMotion = isInView && !shouldReduceMotion;
+
+  const skillsData = useMemo(
+    () => [
+      {
+        img: html,
+        key: "html",
+        name: t("SkillLang.items.html"),
+        percentage: 95,
+        url: "https://developer.mozilla.org/en-US/docs/Web/HTML",
+      },
+      {
+        img: css,
+        key: "css",
+        name: t("SkillLang.items.css"),
+        percentage: 90,
+        url: "https://developer.mozilla.org/en-US/docs/Web/CSS",
+      },
+      {
+        img: javascript,
+        key: "js",
+        name: t("SkillLang.items.js"),
+        percentage: 85,
+        url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+      },
+      {
+        img: react,
+        key: "react",
+        name: t("SkillLang.items.react"),
+        percentage: 80,
+        url: "https://react.dev/",
+      },
+      {
+        img: typescript,
+        key: "ts",
+        name: t("SkillLang.items.ts"),
+        percentage: 92,
+        url: "https://www.typescriptlang.org/",
+      },
+      {
+        img: github,
+        key: "github",
+        name: t("SkillLang.items.github"),
+        percentage: 80,
+        url: "https://github.com/",
+      },
+    ],
+    [t]
+  );
+
+  // seamless loop uchun 3x (sening logikangni saqladik)
+  const marqueeSkills = useMemo(
+    () => [...skillsData, ...skillsData, ...skillsData],
+    [skillsData]
+  );
 
   return (
-    <section id="skills" className="skills">
+    <section id="skills" className="skills" ref={sectionRef}>
       <div className="container">
         <div className="skills__inner">
           <motion.div
@@ -76,36 +107,44 @@ export default function Skills() {
           <div className="skills__marquee" aria-label="Skills marquee">
             <motion.div
               className="skills__track"
-              animate={{ x: ["0%", "-33.333%"] }}
-              transition={{
-                duration: 18, // tez-sekinligini shu bilan boshqarasan
-                ease: "linear",
-                repeat: Infinity,
-              }}
+              animate={allowMotion ? { x: ["0%", "-33.333%"] } : { x: "0%" }}
+              transition={
+                allowMotion
+                  ? {
+                      duration: 18,
+                      ease: "linear",
+                      repeat: Infinity,
+                    }
+                  : { duration: 0 }
+              }
             >
               {marqueeSkills.map((skill, index) => (
                 <a
-                  key={`${index}-${skill.url}`}
+                  key={`${skill.key}-${index}`} // stabilroq, url ham bo‘lardi
                   href={skill.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="skill-card skill-card--marquee"
                   style={{ textDecoration: "none" }}
                 >
-                  <img className="logo" src={skill.img} alt={skill.name} />
+                  <img
+                    className="logo"
+                    src={skill.img}
+                    alt={skill.name}
+                    loading="lazy"
+                    decoding="async"
+                    draggable={false}
+                  />
                   <span>{skill.name}</span>
                 </a>
               ))}
             </motion.div>
           </div>
 
-          {/* ✅ PROGRESS (o'zingniki qoladi) */}
+          {/* ✅ PROGRESS */}
           <div className="skills__progress-container">
-            {skillsData.map((skill, index) => (
-              <div
-                key={`${index}-${skill.name}`}
-                className="skill-progress-item"
-              >
+            {skillsData.map((skill) => (
+              <div key={skill.key} className="skill-progress-item">
                 <div className="skill-progress-info">
                   <span className="skill-progress-name">{skill.name}</span>
                   <span className="skill-progress-number">
@@ -129,15 +168,23 @@ export default function Skills() {
             src={whiteShadow}
             className="skills__white-shadow"
             alt=""
-            animate={{ opacity: [0.3, 0.6, 0.3] }}
-            transition={{ duration: 4, repeat: Infinity }}
+            decoding="async"
+            loading="lazy"
+            animate={allowMotion ? { opacity: [0.3, 0.6, 0.3] } : { opacity: 0.3 }}
+            transition={allowMotion ? { duration: 4, repeat: Infinity } : { duration: 0 }}
+            aria-hidden="true"
+            draggable={false}
           />
           <motion.img
             src={whiteShadow}
             className="skills__white-shadow-2"
             alt=""
-            animate={{ opacity: [0.3, 0.6, 0.3] }}
-            transition={{ duration: 4, repeat: Infinity }}
+            decoding="async"
+            loading="lazy"
+            animate={allowMotion ? { opacity: [0.3, 0.6, 0.3] } : { opacity: 0.3 }}
+            transition={allowMotion ? { duration: 4, repeat: Infinity } : { duration: 0 }}
+            aria-hidden="true"
+            draggable={false}
           />
         </div>
       </div>

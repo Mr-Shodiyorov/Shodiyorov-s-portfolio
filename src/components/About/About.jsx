@@ -1,5 +1,5 @@
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useMemo } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import Typewriter from "typewriter-effect";
 import "./About.css";
 import me from "../../assets/me.png";
@@ -8,25 +8,43 @@ import oval from "../../assets/oval.svg";
 import { useTranslation, Trans } from "react-i18next";
 
 export default function About() {
-  const { t, i18n } = useTranslation(); // i18n ob'ektini ham olamiz
+  const { t, i18n } = useTranslation();
+  const shouldReduceMotion = useReducedMotion();
+
   const titleText = t("about.title");
-  const typingSpeed = 2000 / titleText.length;
 
-  const stats = [
-    { number: "1+", label: t("about.stats.experience") },
-    { number: "10+", label: t("about.stats.projects") },
-    { number: "5+", label: t("about.stats.clients") },
-  ];
+  // Guard: bo‘sh string bo‘lsa NaN bo‘lib qolmasin
+  const typingSpeed = useMemo(() => {
+    const len = titleText?.length || 1;
+    return 2000 / len;
+  }, [titleText]);
 
-  const fadeLeft = {
-    hidden: { opacity: 0, x: -50 },
-    visible: { opacity: 1, x: 0, transition: { duration: 0.8 } },
-  };
+  // stats array har renderda qayta yaratilmasin
+  const stats = useMemo(
+    () => [
+      { number: "1+", label: t("about.stats.experience") },
+      { number: "10+", label: t("about.stats.projects") },
+      { number: "5+", label: t("about.stats.clients") },
+    ],
+    [t]
+  );
 
-  const fadeRight = {
-    hidden: { opacity: 0, x: 50 },
-    visible: { opacity: 1, x: 0, transition: { duration: 0.8, delay: 0.2 } },
-  };
+  // variants har renderda yangi object bo‘lmasin
+  const fadeLeft = useMemo(
+    () => ({
+      hidden: { opacity: 0, x: -50 },
+      visible: { opacity: 1, x: 0, transition: { duration: 0.8 } },
+    }),
+    []
+  );
+
+  const fadeRight = useMemo(
+    () => ({
+      hidden: { opacity: 0, x: 50 },
+      visible: { opacity: 1, x: 0, transition: { duration: 0.8, delay: 0.2 } },
+    }),
+    []
+  );
 
   return (
     <section id="about" className="about">
@@ -40,8 +58,8 @@ export default function About() {
             variants={fadeLeft}
           >
             <h2 className="about__title">
-              {/* key={i18n.language} qo'shildi - til almashganda Typewriter yangilanadi */}
               <Typewriter
+                // til almashganda qayta init bo‘lsin
                 key={i18n.language}
                 options={{
                   autoStart: true,
@@ -50,7 +68,10 @@ export default function About() {
                   cursor: "|",
                 }}
                 onInit={(typewriter) => {
+                  // har initda queue toza bo‘lsin
                   typewriter
+                    .stop()
+                    .deleteAll()
                     .typeString(titleText)
                     .pauseFor(1000)
                     .deleteAll()
@@ -69,6 +90,7 @@ export default function About() {
               </Trans>
               <a
                 target="_blank"
+                rel="noreferrer"
                 href="https://school.pdp.uz/"
                 className="about__school"
               >
@@ -78,11 +100,10 @@ export default function About() {
               .
             </p>
 
-            {/* --- STATS SECTION --- */}
             <div className="about__stats">
               {stats.map((stat, index) => (
                 <motion.div
-                  key={index}
+                  key={stat.label} // index o‘rniga stabil key
                   className="stat-item"
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -94,12 +115,13 @@ export default function About() {
                 </motion.div>
               ))}
             </div>
-            {/* ---------------------- */}
 
             <motion.img
               src={whiteShadow}
               alt=""
               className="about__white"
+              decoding="async"
+              loading="lazy"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 2, delay: 0.8 }}
@@ -117,15 +139,25 @@ export default function About() {
               src={me}
               alt="Me"
               className="about__me"
-              whileHover={{ scale: 1.05 }}
+              decoding="async"
+              // About yuqorida bo‘lsa LCP bo‘lishi mumkin; past bo‘lsa baribir ok
+              loading="eager"
+              fetchPriority="high"
+              whileHover={shouldReduceMotion ? undefined : { scale: 1.05 }}
             />
 
             <motion.img
               src={oval}
               alt=""
               className="about__oval"
-              animate={{ y: [0, -15, 0] }}
-              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              decoding="async"
+              loading="lazy"
+              animate={shouldReduceMotion ? undefined : { y: [0, -15, 0] }}
+              transition={
+                shouldReduceMotion
+                  ? undefined
+                  : { duration: 4, repeat: Infinity, ease: "easeInOut" }
+              }
             />
           </motion.div>
         </div>

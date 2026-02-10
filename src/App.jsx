@@ -1,38 +1,56 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
-import { createBrowserRouter, RouterProvider } from 'react-router-dom'
-import Main from './components/Main/Main'
-import Projects from './pages/Projects/Projects'
-import ProjectsItem from './pages/ProjectItem/ProjectsItem'
-import ErrorPage from './pages/ErrorPage/ErrorPage'
+import React, { lazy, Suspense, useMemo } from "react";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
-function App() {
-  const router = createBrowserRouter([
-    {
-      path: "/",
-      element: <Main />
-    },
-    {
-      path: "/projects",
-      element: <Projects />
-    },
-    {
-      path: "/projects/:id",
-      element: <ProjectsItem />
-    },
-    {
-      path: "*",
-      element: <ErrorPage/>
-    }
-  ])
+// Route-level lazy imports
+const Main = lazy(() => import("./components/Main/Main"));
+const Projects = lazy(() => import("./pages/Projects/Projects"));
+const ProjectsItem = lazy(() => import("./pages/ProjectItem/ProjectsItem"));
+const ErrorPage = lazy(() => import("./pages/ErrorPage/ErrorPage"));
 
-  return (
-    <>
-      <RouterProvider router={router} />
-    </>
-  )
+// Minimal fallback (UI ko‘rinishiga deyarli ta’sir qilmaydi)
+function PageFallback() {
+  return null; // xohlasang spinner qo‘yasan, lekin dizayn o‘zgarmasin deb null qildim
 }
 
-export default App
+export default function App() {
+  const router = useMemo(
+    () =>
+      createBrowserRouter([
+        {
+          path: "/",
+          element: (
+            <Suspense fallback={<PageFallback />}>
+              <Main />
+            </Suspense>
+          ),
+        },
+        {
+          path: "/projects",
+          element: (
+            <Suspense fallback={<PageFallback />}>
+              <Projects />
+            </Suspense>
+          ),
+        },
+        {
+          path: "/projects/:id",
+          element: (
+            <Suspense fallback={<PageFallback />}>
+              <ProjectsItem />
+            </Suspense>
+          ),
+        },
+        {
+          path: "*",
+          element: (
+            <Suspense fallback={<PageFallback />}>
+              <ErrorPage />
+            </Suspense>
+          ),
+        },
+      ]),
+    []
+  );
+
+  return <RouterProvider router={router} />;
+}

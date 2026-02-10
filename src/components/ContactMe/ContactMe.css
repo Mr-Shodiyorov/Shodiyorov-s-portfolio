@@ -15,7 +15,7 @@
   align-items: center; 
 }
 
-.section-title { font-size: 4rem; font-weight: 800; line-height: 1.1; margin-bottom: 15px; }
+.section-title { font-size: 3rem; font-weight: 800; line-height: 1.1; margin-bottom: 15px; }
 .section-desc { color: #666; font-size: 1.1rem; margin-bottom: 40px; }
 
 /* FORM STYLES */
