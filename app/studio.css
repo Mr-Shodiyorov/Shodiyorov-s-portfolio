@@ -878,15 +878,6 @@ dialog.work-reveal[open] {
   overflow: clip;
   padding: 0 0.07em 0.14em;
 }
-.section-blend {
-  height: clamp(72px, 15svh, 172px);
-}
-.section-blend-paper {
-  background: linear-gradient(#070707, #eeeae2);
-}
-.section-blend-dark {
-  background: linear-gradient(#eeeae2, #050609);
-}
 #contact {
   border-top: 0;
 }

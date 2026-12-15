@@ -7,12 +7,14 @@ import {
   useMotionValueEvent,
   useMotionValue,
   useReducedMotion,
+  type MotionStyle,
 } from "motion/react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import {
   lazy,
   Suspense,
   useCallback,
+  useEffect,
   useRef,
   useState,
   Component,
@@ -29,7 +31,8 @@ const tech = [
 ];
 const ease = [0.22, 0.76, 0.23, 1] as const;
 
-const Models = lazy(() => import("./ServiceModels"));
+const loadModels = () => import("./ServiceModels");
+const Models = lazy(loadModels);
 class ModelGuard extends Component<
   { children: ReactNode },
   { failed: boolean }
@@ -73,9 +76,13 @@ export function Capabilities({
   const track = useRef<HTMLElement>(null),
     stage = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
-  const nearby = useInView(track, { margin: "500px", once: true });
+  const nearby = useInView(track, { margin: "2200px", once: true });
+  useEffect(() => {
+    if (models) void loadModels().catch(() => {});
+  }, [models]);
   const [loaded, setLoaded] = useState(false);
   const ready = useCallback(() => setLoaded(true), []);
+  const failed = useCallback(() => setLoaded(false), []);
   const [index, setIndex] = useState(0);
   const c = copy[lang];
   const { scrollYProgress } = useScroll({
@@ -92,6 +99,14 @@ export function Capabilities({
   const position = reduced ? manual : reel;
   useMotionValueEvent(position, "change", (v) => setIndex(Math.round(v)));
   const shift = useTransform(position, (v) => -v * 100 + "%");
+  const tilt = useTransform(
+    scrollYProgress,
+    (value) => `${Math.sin(value * Math.PI * 8) * 26}deg`,
+  );
+  const pitch = useTransform(
+    scrollYProgress,
+    (value) => `${Math.sin(value * Math.PI * 4) * 8}deg`,
+  );
   function go(step: number) {
     const next = (step + 4) % 4;
     if (reduced) {
@@ -125,7 +140,15 @@ export function Capabilities({
                   style={{ top: i * 100 + "%" }}
                   data-current={i === index}
                 >
-                  <div className={"film-frame still-" + ((i + 4) % 4)} />
+                  <motion.div
+                    className={"film-frame still-" + ((i + 4) % 4)}
+                    style={
+                      {
+                        "--preview-turn": tilt,
+                        "--preview-pitch": pitch,
+                      } as MotionStyle
+                    }
+                  />
                 </div>
               ))}
             </motion.div>
@@ -137,6 +160,7 @@ export function Capabilities({
                       position={reel}
                       progress={scrollYProgress}
                       ready={ready}
+                      failed={failed}
                     />
                   </Suspense>
                 </ModelGuard>

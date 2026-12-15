@@ -25,7 +25,7 @@ import { WorkGallery } from "./WorkGallery";
 import { Roll } from "./kinetic";
 import { Capabilities } from "./Services";
 import { ServicesTransition } from "./ServicesTransition";
-import { Story } from "./story";
+import { AboutPaperEdge, Story } from "./story";
 import { LanguageReveal } from "./LanguagePicker";
 import { Loader } from "./Loader";
 import { Header, Footer, Clock, Modal, Magnetic } from "./shell";
@@ -488,9 +488,9 @@ export default function Portfolio({
         <Gallery lang={lang} initialId={initialId} />
         <ServicesTransition forwardTitle={c.stack} backwardTitle={c.title} />
         <Capabilities lang={lang} models={enabled} />
-        <div className="section-blend section-blend-paper" aria-hidden="true" />
+        <AboutPaperEdge />
         <Story lang={lang} />
-        <div className="section-blend section-blend-dark" aria-hidden="true" />
+        <AboutPaperEdge exit />
         <Footer lang={lang} />
       </motion.main>
       {languageTarget && (

@@ -7,6 +7,7 @@ import {
   useInView,
   useTransform,
   useReducedMotion,
+  type MotionStyle,
 } from "motion/react";
 import { useRef, useEffect, useState } from "react";
 import { ArrowUpRight, Disc3, RotateCw } from "lucide-react";
@@ -76,6 +77,34 @@ const sides = {
   uz: ["A tomon", "B tomon", "Plastinkani aylantirish"],
   ru: ["Сторона А", "Сторона Б", "Перевернуть пластинку"],
 };
+export function AboutPaperEdge({ exit = false }: { exit?: boolean }) {
+  const paper = useRef<HTMLDivElement>(null);
+  const { scrollYProgress: paperProgress } = useScroll({
+    target: paper,
+    offset: ["start end", "end 48%"],
+  });
+  const sweep = useTransform(paperProgress, (value) =>
+    exit ? 1 - value : value,
+  );
+  const left = useTransform(sweep, [0, 1], ["78%", "26%"]);
+  const right = useTransform(sweep, [0, 1], ["36%", "0%"]);
+  const grooveX = useTransform(sweep, [0, 1], ["12%", "0%"]);
+  return (
+    <div
+      className="about-leadin"
+      data-exit={exit}
+      ref={paper}
+      aria-hidden="true"
+    >
+      <motion.div
+        className="about-leadin-edge"
+        style={{ "--paper-left": left, "--paper-right": right } as MotionStyle}
+      >
+        <motion.div className="about-leadin-grooves" style={{ x: grooveX }} />
+      </motion.div>
+    </div>
+  );
+}
 export function Story({ lang }: { lang: Language }) {
   const [back, flip] = useState(false);
   const section = useRef<HTMLElement>(null);
@@ -85,6 +114,12 @@ export function Story({ lang }: { lang: Language }) {
     target: section,
     offset: ["start end", "end start"],
   });
+  const { scrollYProgress: arrival } = useScroll({
+    target: section,
+    offset: ["start 94%", "start 48%"],
+  });
+  const titleY = useTransform(arrival, [0, 1], ["42%", "0%"]);
+  const titleOpacity = useTransform(arrival, [0, 0.25, 1], [0, 0.3, 1]);
   const rotation = useTransform(scrollYProgress, [0, 0.5, 1], [-13, -5, 3]);
   const discX = useTransform(
     scrollYProgress,
@@ -104,9 +139,12 @@ export function Story({ lang }: { lang: Language }) {
       data-visible={visible}
     >
       <div className="album-head">
-        <h2>
+        <motion.h2
+          className="album-heading"
+          style={{ y: titleY, opacity: titleOpacity }}
+        >
           <KineticPixelText>{c.nav[1]}</KineticPixelText>
-        </h2>
+        </motion.h2>
         <div className="album-switch">
           {[a, b].map((name, i) => (
             <button

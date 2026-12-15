@@ -147,22 +147,43 @@ type Props = {
   position: MotionValue<number>;
   progress: MotionValue<number>;
   ready: () => void;
+  failed: () => void;
 };
-function Reel({ position, progress, ready }: Props) {
+function Reel({ position, progress, ready, failed }: Props) {
   const reel = useRef<Group>(null!);
-  const { invalidate, viewport } = useThree();
+  const { invalidate, viewport, gl } = useThree();
+  const firstFrame = useRef(false);
+  const revealFrame = useRef(0);
   useEffect(() => {
+    const canvas = gl.domElement;
+    const recover = () => {
+      firstFrame.current = false;
+      invalidate();
+    };
+    const lose = (event: Event) => {
+      event.preventDefault();
+      cancelAnimationFrame(revealFrame.current);
+      failed();
+    };
     const a = position.on("change", () => invalidate());
     const b = progress.on("change", () => invalidate());
+    canvas.addEventListener("webglcontextlost", lose);
+    canvas.addEventListener("webglcontextrestored", recover);
     invalidate();
-    const id = requestAnimationFrame(ready);
     return () => {
       a();
       b();
-      cancelAnimationFrame(id);
+      canvas.removeEventListener("webglcontextlost", lose);
+      canvas.removeEventListener("webglcontextrestored", recover);
+      cancelAnimationFrame(revealFrame.current);
     };
-  }, [position, progress, ready, invalidate]);
+  }, [position, progress, failed, gl, invalidate]);
   useFrame(() => {
+    if (!firstFrame.current && !gl.getContext().isContextLost()) {
+      firstFrame.current = true;
+      // Signal readiness on the frame after the renderer has drawn the model.
+      revealFrame.current = requestAnimationFrame(ready);
+    }
     const offset = position.get();
     reel.current.children.forEach((model, i) => {
       const delta = offset - i;
