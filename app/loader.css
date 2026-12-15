@@ -1,0 +1,237 @@
+.intro-diagonal {
+  --cut-left: 69%;
+  --cut-right: 31%;
+  --curtain-ease: cubic-bezier(0.72, 0, 0.18, 1);
+  position: fixed;
+  z-index: 90;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #f7faff;
+  pointer-events: none;
+}
+
+.intro-diagonal[data-ready="false"] {
+  animation: intro-fallback 0s 5s forwards;
+}
+
+.intro-diagonal[data-ready="false"] * {
+  animation-play-state: paused;
+}
+
+@keyframes intro-fallback {
+  to {
+    visibility: hidden;
+  }
+}
+
+.intro-curtain {
+  position: absolute;
+  inset: 0;
+  background: #050609;
+  animation: intro-open-top 0.8s 1.33s var(--curtain-ease) both;
+}
+
+.intro-curtain-bottom {
+  animation-name: intro-open-bottom;
+}
+
+@keyframes intro-open-top {
+  from {
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% calc(var(--cut-right) + 1px),
+      0 calc(var(--cut-left) + 1px)
+    );
+  }
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% -1%, 0 -1%);
+  }
+}
+
+@keyframes intro-open-bottom {
+  from {
+    clip-path: polygon(
+      0 var(--cut-left),
+      100% var(--cut-right),
+      100% 100%,
+      0 100%
+    );
+  }
+  to {
+    clip-path: polygon(0 101%, 100% 101%, 100% 100%, 0 100%);
+  }
+}
+
+.intro-guide {
+  position: absolute;
+  width: 100lvw;
+  height: 38lvh;
+  transform: skewY(0deg);
+  animation: intro-align 0.44s 0.9s var(--curtain-ease) both;
+}
+
+@keyframes intro-align {
+  to {
+    transform: skewY(atan2(-38lvh, 100lvw));
+  }
+}
+
+.intro-guide-lines {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  gap: clamp(7px, 2svh, 23px);
+  height: 100%;
+  animation: intro-converge 1.7s both;
+}
+
+.intro-guide-lines i {
+  display: block;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    #94abca70,
+    #ddeaff 28%,
+    #a2c9ff55 61%,
+    #8a9db880
+  );
+  transform-origin: left;
+  animation: intro-trace 0.72s cubic-bezier(0.23, 0.73, 0.21, 1) both;
+}
+
+.intro-guide-lines i:nth-child(2) {
+  background: linear-gradient(
+    90deg,
+    #6c7d92,
+    #f5f9ff 39%,
+    #c4d7f3 74%,
+    #728fb6
+  );
+  animation-delay: 0.07s;
+}
+
+.intro-guide-lines i:nth-child(3) {
+  animation-delay: 0.13s;
+}
+
+@keyframes intro-trace {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes intro-converge {
+  0%,
+  56% {
+    row-gap: clamp(7px, 2svh, 23px);
+    opacity: 0.8;
+  }
+  79% {
+    row-gap: 0px;
+    opacity: 0.92;
+  }
+  100% {
+    row-gap: 0px;
+    opacity: 0;
+  }
+}
+
+.intro-signature {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 1.2em 2.2em;
+}
+
+.intro-signature::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse, #050609 41%, transparent 72%);
+  animation: intro-signature-background .28s 1.23s both;
+}
+
+.intro-diagonal[data-ready="false"] .intro-signature::before {
+  animation-play-state: paused;
+}
+
+@keyframes intro-signature-background {
+  to { opacity: 0; }
+}
+
+.intro-signature .signature {
+  width: clamp(88px, 15vw, 154px);
+}
+
+.intro-flight-trail {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 2px;
+  opacity: 0;
+  transform-origin: left;
+  background: linear-gradient(90deg, transparent, #5785c84d 43%, #c5e4ff 99%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body:has(.intro-diagonal[data-ready="true"]) .logo .signature {
+    opacity: 0;
+  }
+}
+
+.intro-registration {
+  position: absolute;
+  inset: clamp(20px, 4vmin, 58px);
+  animation: intro-register 1.49s both;
+}
+
+.intro-registration i {
+  position: absolute;
+  width: 16px;
+  aspect-ratio: 1;
+  border: solid #b7c9df6e;
+  border-width: 1px 0 0 1px;
+}
+
+.intro-registration i:nth-child(1) {
+  top: 0;
+  left: 0;
+}
+.intro-registration i:nth-child(2) {
+  top: 0;
+  right: 0;
+  rotate: 90deg;
+}
+.intro-registration i:nth-child(3) {
+  bottom: 0;
+  right: 0;
+  rotate: 180deg;
+}
+.intro-registration i:nth-child(4) {
+  bottom: 0;
+  left: 0;
+  rotate: 270deg;
+}
+
+@keyframes intro-register {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  23%,
+  81% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-diagonal {
+    display: none;
+  }
+}

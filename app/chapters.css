@@ -1,0 +1,648 @@
+/* Preserve native wheel, touch and keyboard scrolling. */
+html,
+.drawer {
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar,
+.drawer::-webkit-scrollbar {
+  display: none;
+}
+
+#stack {
+  height: 360svh;
+  position: relative;
+  background: #070707;
+}
+.service-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+  isolation: isolate;
+  background:
+    linear-gradient(#070707, transparent 24%, transparent 72%, #070707),
+    radial-gradient(ellipse at 83% 55%, #363738, transparent 54%), #070707;
+}
+.service-top,
+.service-rail {
+  position: absolute;
+  left: 5%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+}
+.service-top {
+  top: max(92px, 14svh);
+  right: 5%;
+  justify-content: space-between;
+}
+.service-top h2,
+.service-top span,
+.service-title small,
+.album-switch,
+.press-info,
+.liner h4,
+.album figcaption {
+  font:
+    500 12px/1.45 ui-monospace,
+    monospace;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.service-top h2:before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 14px;
+  background: #a1cfff;
+  vertical-align: 1px;
+}
+.service-title {
+  position: absolute;
+  top: 52%;
+  left: 5%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 51%;
+  pointer-events: none;
+}
+.service-title small {
+  color: #b1d4ff;
+}
+.service-title h3 {
+  font:
+    500 min(8.2vw, 14svh)/0.89 "Cormorant Garamond",
+    serif;
+  letter-spacing: -0.066em;
+  margin: clamp(15px, 3.6svh, 46px) 0;
+  pointer-events: auto;
+  width: fit-content;
+}
+.service-stage[data-lang="uz"] h3 {
+  font-size: min(6.55vw, 12svh);
+}
+.service-stage[data-lang="ru"] h3 {
+  font-size: min(6vw, 11svh);
+}
+.service-stage[data-lang="ru"] h3[aria-label="Интернет‑магазины"] {
+  font-size: min(4.65vw, 10svh);
+}
+.service-line {
+  display: block;
+  overflow: clip;
+  padding: 0 0.14em 0.2em;
+  margin: 0 -0.14em -0.2em;
+}
+.service-line > span {
+  display: block;
+}
+.service-title p {
+  font-size: clamp(16px, 1.35vw, 24px);
+  line-height: 1.55;
+  max-width: min(33vw, 40ch);
+  color: #bbb;
+}
+.service-rail {
+  bottom: 7%;
+  gap: 14px;
+}
+.service-rail button {
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffff70;
+  border-radius: 50%;
+  width: clamp(46px, 4.3vw, 70px);
+  aspect-ratio: 1;
+}
+.service-rail button:hover,
+.service-rail button:focus-visible {
+  background: white;
+  color: black;
+}
+.service-rail svg {
+  transition: transform 0.3s;
+}
+.service-rail button:hover svg {
+  transform: scale(1.16);
+}
+.service-stage > .pixel-trail {
+  z-index: 4;
+}
+.film-window {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mask-image: linear-gradient(transparent, #000 26% 75%, transparent);
+}
+.film-angle {
+  position: absolute;
+  top: 50%;
+  right: 1%;
+  width: min(46vw, 79svh);
+  aspect-ratio: 1.5;
+  transform: translateY(-50%) perspective(110vw) rotateY(-20deg) rotateZ(12deg);
+}
+.film-track,
+.film-slot {
+  position: absolute;
+  inset: 0;
+}
+.film-slot {
+  height: 100%;
+  opacity: 0.32;
+  transition: opacity 0.42s;
+}
+.film-slot[data-current="true"] {
+  opacity: 1;
+}
+.film-frame {
+  position: absolute;
+  inset: 3% 0;
+  border: 1px solid #ffffff1a;
+  border-radius: clamp(12px, 1.3vw, 30px);
+  background: radial-gradient(ellipse at 50% 64%, #292b30, #101115 75%);
+  box-shadow: 0 14px 40px #0007;
+  overflow: hidden;
+}
+.film-frame:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url(/images/services.webp);
+  background-size: 200% 200%;
+  transition: opacity 0.25s;
+}
+.still-1:before {
+  background-position: 100% 0;
+}
+.still-2:before {
+  background-position: 0 100%;
+}
+.still-3:before {
+  background-position: 100% 100%;
+}
+.film-models {
+  position: absolute;
+  inset: -100% 0;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.film-angle[data-loaded="true"]
+  .film-slot:not(:first-child, :last-child)
+  .film-frame:before {
+  opacity: 0;
+}
+.film-angle[data-loaded="true"] .film-models {
+  opacity: 1;
+}
+@media (max-aspect-ratio: 1/1) {
+  .service-top {
+    top: max(78px, 10svh);
+    inset-inline: 6%;
+  }
+  .film-window {
+    top: 14%;
+    bottom: 44%;
+    mask-image: linear-gradient(transparent, #000 18% 82%, transparent);
+  }
+  .film-angle {
+    width: min(77vw, 51svh);
+    left: 50%;
+    transform: translate(-50%, -50%) perspective(140vw) rotateY(-15deg)
+      rotateZ(9deg);
+  }
+  .service-title {
+    top: 58%;
+    left: 6%;
+    width: 88%;
+    transform: none;
+  }
+  .service-title h3 {
+    font-size: min(13vw, 8.5svh);
+    margin: 1.7svh 0;
+  }
+  .service-stage[data-lang="uz"] h3,
+  .service-stage[data-lang="ru"] h3 {
+    font-size: min(10vw, 7svh);
+  }
+  .service-stage[data-lang="ru"] h3[aria-label="Интернет‑магазины"] {
+    font-size: 8vw;
+  }
+  .service-title p {
+    max-width: 38ch;
+    font-size: clamp(14px, 1.85svh, 19px);
+    line-height: 1.4;
+  }
+  .service-rail {
+    bottom: 3%;
+    left: 6%;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .service-top {
+    top: 19%;
+  }
+  .service-title {
+    top: 53%;
+  }
+  .service-title h3 {
+    font-size: min(7vw, 10svh);
+    margin: 8px 0;
+  }
+  .service-title p {
+    font-size: 13px;
+    line-height: 1.25;
+    max-width: 45vw;
+  }
+  .service-rail {
+    bottom: 2%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #stack {
+    height: 100svh;
+  }
+}
+.album[data-visible="false"] .grooves,
+.album[data-visible="false"] .sound-print i {
+  animation-play-state: paused;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Two-sided record sleeve */
+.album {
+  --paper: #eeeae2;
+  --ink: #141412;
+  --accent: #2549d8;
+  background: var(--paper);
+  color: var(--ink);
+  padding: clamp(100px, 9vw, 172px) 6vw clamp(80px, 9vw, 160px);
+  overflow: clip;
+}
+.album-head,
+.album-spread {
+  max-width: 1640px;
+  margin: auto;
+}
+.album-head,
+.album-switch,
+.album figcaption,
+.press-info,
+.listen,
+.back-art > span:last-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.album-head {
+  border-bottom: 1px solid #15151540;
+  padding-bottom: 26px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.album-head h2 {
+  font:
+    500 clamp(62px, 9vw, 160px)/0.8 "Cormorant Garamond",
+    serif;
+  letter-spacing: -0.072em;
+  text-transform: uppercase;
+}
+.album-switch {
+  gap: 30px;
+}
+.album-switch button {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #62615d;
+  text-transform: inherit;
+}
+.album-switch button:before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid;
+  transition: transform 0.35s;
+}
+.album-switch button[aria-pressed="true"] {
+  color: var(--accent);
+}
+.album-switch button[aria-pressed="true"]:before {
+  background: currentColor;
+}
+.album button:hover,
+.album a:hover {
+  color: var(--accent);
+}
+.album-spread {
+  display: grid;
+  grid-template-columns: 52% 44%;
+  gap: 4%;
+  align-items: center;
+  margin-top: clamp(62px, 6vw, 115px);
+}
+.album figure {
+  width: 100%;
+  perspective: 1500px;
+}
+.sleeve {
+  width: 66%;
+  aspect-ratio: 1;
+  position: relative;
+  display: block;
+  margin-left: 3%;
+  perspective: 1200px;
+  isolation: isolate;
+}
+.lp,
+.jacket,
+.cover-art,
+.cover-art img,
+.back-art,
+.grooves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.lp {
+  inset: 2%;
+  width: 96%;
+  height: 96%;
+  border-radius: 50%;
+  box-shadow: 5px 13px 25px #1515114d;
+  background: #101010;
+}
+.grooves {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(
+      transparent 0 2px,
+      #0008 2.5px 3px,
+      #ffffff18 3.5px 4px
+    ),
+    conic-gradient(
+      #070709,
+      #414145 10%,
+      #111114 16%,
+      #000 30%,
+      #29292c 47%,
+      #09090a 54%,
+      #535356 64%,
+      #111 75%,
+      #000 85%,
+      #080808
+    );
+  animation: spin 16s linear infinite;
+}
+.grooves > span {
+  width: 38%;
+  aspect-ratio: 1;
+  background: var(--accent);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: white;
+  font: italic 500 clamp(22px, 4vw, 72px) var(--display);
+  letter-spacing: -0.1em;
+}
+.grooves > span:after {
+  content: "";
+  position: absolute;
+  background: var(--paper);
+  width: 2.5%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.jacket {
+  transform-style: preserve-3d;
+  box-shadow: 0 20px 42px #17110d4d;
+}
+.cover-art,
+.back-art {
+  backface-visibility: hidden;
+  overflow: clip;
+  container-type: inline-size;
+}
+.cover-art img {
+  object-fit: cover;
+  object-position: 50% 53%;
+  filter: grayscale(1) contrast(1.1);
+}
+.cover-art:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 60%, #0009);
+}
+.cover-stamp,
+.album-print {
+  position: absolute;
+  color: white;
+  z-index: 1;
+}
+.cover-stamp {
+  left: 6%;
+  top: 6%;
+  font: italic 600 7cqw var(--display);
+  letter-spacing: -0.08em;
+  background: #1b45df;
+  width: 16%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.album-print {
+  bottom: 4%;
+  left: 0;
+  width: 100%;
+  font:
+    500 14.5cqw/0.96 "Cormorant Garamond",
+    serif;
+  letter-spacing: -0.08em;
+  text-align: center;
+}
+.back-art {
+  background: #1d3bdd;
+  color: white;
+  transform: rotateY(180deg);
+  text-align: left;
+  padding: 7%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.back-art > span:first-child {
+  font: 500 10cqw/0.94 var(--display);
+  letter-spacing: -0.065em;
+}
+.back-art > span:last-child {
+  font: 500 3cqw monospace;
+}
+.sound-print {
+  height: 40%;
+  display: flex;
+  align-items: center;
+  gap: 1%;
+}
+.sound-print i {
+  flex: 1;
+  background: white;
+  animation: equalize 1.15s ease-in-out alternate infinite;
+  animation-play-state: paused;
+}
+.album[data-flipped="true"] .sound-print i {
+  animation-play-state: running;
+}
+@keyframes equalize {
+  to {
+    transform: scaleY(0.25);
+  }
+}
+.album figcaption {
+  margin-top: 10%;
+  width: 68%;
+  font-size: 11px;
+}
+.album figcaption button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-transform: inherit;
+  min-height: 44px;
+}
+.album figcaption > span {
+  width: 20%;
+  height: 26px;
+  background: repeating-linear-gradient(
+    90deg,
+    #151515 0 1px,
+    transparent 1px 3px,
+    #151515 3px 6px,
+    transparent 6px 8px,
+    #151515 8px 10px,
+    transparent 10px 12px
+  );
+}
+.press-info {
+  color: var(--accent);
+  margin-bottom: 24px;
+}
+.liner h3 {
+  font: 500 clamp(38px, 3.9vw, 73px)/1 var(--display);
+  letter-spacing: -0.065em;
+  overflow-wrap: anywhere;
+}
+.liner p {
+  font-size: clamp(16px, 1.28vw, 23px);
+  line-height: 1.58;
+  color: #494845;
+  margin-top: 22px;
+  text-wrap: pretty;
+}
+.liner p a {
+  color: var(--accent);
+  white-space: nowrap;
+}
+.album-stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 0;
+  border-block: 1px solid #1113;
+  margin: 32px 0;
+  font-size: clamp(11px, 0.9vw, 16px);
+}
+.album-stats strong {
+  display: block;
+  font: 500 clamp(38px, 4vw, 76px)/1 var(--display);
+  letter-spacing: -0.07em;
+  margin-bottom: 6px;
+}
+.liner h4 {
+  margin-bottom: 16px;
+}
+.album .tools {
+  gap: 16px 22px;
+}
+.album .tool {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  overflow: visible;
+  font-weight: 600;
+  font-size: 15px;
+}
+.album .tool:before,
+.album .tool:after,
+.album .spot {
+  display: none;
+}
+.album .tool svg {
+  fill: currentColor;
+}
+.album .toolbox > span {
+  background: #111;
+  color: white;
+}
+.listen {
+  width: fit-content;
+  gap: 14px;
+  font-size: 18px;
+  border-bottom: 1px solid;
+  padding: 10px 0;
+  margin-top: 32px;
+}
+@media (max-width: 900px) {
+  .album-spread {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .album figure {
+    max-width: 580px;
+    margin: auto;
+  }
+  .album-head {
+    gap: 10px;
+    padding-bottom: 10px;
+  }
+  .album-switch {
+    font-size: 10px;
+    gap: 15px;
+  }
+  .album .toolbox {
+    flex: none;
+  }
+  .album .toolbox > span {
+    display: none;
+  }
+  .album-stats {
+    gap: 8px;
+  }
+  .liner h3 {
+    font-size: clamp(29px, 7.4vw, 52px);
+  }
+  .album .tools {
+    gap: 15px;
+  }
+  .album .tool {
+    font-size: 14px;
+  }
+  .album figcaption {
+    width: 90%;
+  }
+}

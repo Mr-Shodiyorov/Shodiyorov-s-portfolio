@@ -1,12 +1,15 @@
-# React + Vite
+# Shodmuhammad Shodiyorov — portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Next.js App Router, TypeScript and Tailwind CSS. Install with `npm ci`, then run `npm run dev` for development.
 
-Currently, two official plugins are available:
+Run `npm run typecheck` and `npm run build` before publishing. Preview the static export with `npm start`. Deploy the contents of `out/` to a static host that serves directory indexes. The project links under `/projects/` have their own HTML entry points.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Project data lives in `app/projects.ts`. Language strings, links and localized case studies are in `app/content.ts` and the three JSON dictionaries. The contact form uses the original EmailJS service and template.
 
-## Expanding the ESLint configuration
+## Selected Work
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The sticky stage is in `app/WorkShowcase.tsx`. Each entry in `app/work-media.ts` uses a project ID from `app/projects.ts`. The six projects have ten views, including four muted, looping detail shots generated from the project screenshots. All live media is served locally.
+
+To preview the optional Unsplash sample images, import `sampleShots` from `./work-media` in `app/portfolio.tsx` and pass `shots={sampleShots}` to `WorkShowcase`. Only this sample mode needs remote media. Use the default `portfolioShots` for deployment.
+
+Set the card center with `left` and `phone` in percent. The vertical positions `start` and `end` are in small viewport height units. Reduced motion uses a single static stage with the project list available through the button.
