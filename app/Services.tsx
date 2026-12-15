@@ -10,18 +10,10 @@ import {
   type MotionStyle,
 } from "motion/react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import {
-  lazy,
-  Suspense,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  Component,
-  type ReactNode,
-} from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { copy, studio, type Language } from "./content";
 import { KineticPixelText } from "./KineticPixelText";
+import { ServiceModels, preloadServiceMesh } from "./ServiceModels";
 
 const tech = [
   "HTML5　/　CSS3",
@@ -31,20 +23,6 @@ const tech = [
 ];
 const ease = [0.22, 0.76, 0.23, 1] as const;
 
-const loadModels = () => import("./ServiceModels");
-const Models = lazy(loadModels);
-class ModelGuard extends Component<
-  { children: ReactNode },
-  { failed: boolean }
-> {
-  state = { failed: false };
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-  render() {
-    return this.state.failed ? null : this.props.children;
-  }
-}
 const notes = {
   en: [
     "Layouts that adapt from a phone to a widescreen display.",
@@ -78,22 +56,17 @@ export function Capabilities({
   const reduced = useReducedMotion();
   const nearby = useInView(track, { margin: "2200px", once: true });
   useEffect(() => {
-    if (!models || nearby) return;
-    // The nearby check still starts the renderer immediately for direct links.
-    // On the homepage, give the intro and hero assets first use of the network.
-    let idle: number | undefined;
+    if (!models) return;
+    // Fetch the compact mesh during idle time, or immediately near Services.
     const warm = () => {
-      void loadModels().catch(() => {});
+      void preloadServiceMesh().catch(() => {});
     };
-    const delay = window.setTimeout(() => {
-      if (typeof window.requestIdleCallback === "function")
-        idle = window.requestIdleCallback(warm, { timeout: 1200 });
-      else warm();
-    }, 2200);
-    return () => {
-      window.clearTimeout(delay);
-      if (idle !== undefined) window.cancelIdleCallback(idle);
-    };
+    if (nearby || typeof window.requestIdleCallback !== "function") {
+      warm();
+      return;
+    }
+    const idle = window.requestIdleCallback(warm, { timeout: 500 });
+    return () => window.cancelIdleCallback(idle);
   }, [models, nearby]);
   const [loaded, setLoaded] = useState(false);
   const ready = useCallback(() => setLoaded(true), []);
@@ -169,16 +142,12 @@ export function Capabilities({
             </motion.div>
             {models && nearby && (
               <div className="film-models">
-                <ModelGuard>
-                  <Suspense fallback={null}>
-                    <Models
-                      position={reel}
-                      progress={scrollYProgress}
-                      ready={ready}
-                      failed={failed}
-                    />
-                  </Suspense>
-                </ModelGuard>
+                <ServiceModels
+                  position={reel}
+                  progress={scrollYProgress}
+                  ready={ready}
+                  failed={failed}
+                />
               </div>
             )}
           </div>

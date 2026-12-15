@@ -291,6 +291,7 @@ export default function Portfolio({
   const [visible, setVisible] = useState(true);
   const hero = useRef<HTMLElement>(null);
   const inView = useInView(hero);
+  const visitedHero = useInView(hero, { once: true });
   const reduced = useReducedMotion();
   const heroTrack = useRef<HTMLDivElement>(null);
   const { scrollYProgress: heroProgress } = useScroll({
@@ -373,7 +374,7 @@ export default function Portfolio({
               aria-hidden
               style={!enabled && !reduced ? { scale: starScale } : undefined}
             >
-              {enabled && (
+              {enabled && visitedHero && (
                 <CanvasGuard>
                   <Suspense fallback={null}>
                     <Galaxy
