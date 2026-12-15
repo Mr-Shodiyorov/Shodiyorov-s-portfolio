@@ -78,8 +78,23 @@ export function Capabilities({
   const reduced = useReducedMotion();
   const nearby = useInView(track, { margin: "2200px", once: true });
   useEffect(() => {
-    if (models) void loadModels().catch(() => {});
-  }, [models]);
+    if (!models || nearby) return;
+    // The nearby check still starts the renderer immediately for direct links.
+    // On the homepage, give the intro and hero assets first use of the network.
+    let idle: number | undefined;
+    const warm = () => {
+      void loadModels().catch(() => {});
+    };
+    const delay = window.setTimeout(() => {
+      if (typeof window.requestIdleCallback === "function")
+        idle = window.requestIdleCallback(warm, { timeout: 1200 });
+      else warm();
+    }, 2200);
+    return () => {
+      window.clearTimeout(delay);
+      if (idle !== undefined) window.cancelIdleCallback(idle);
+    };
+  }, [models, nearby]);
   const [loaded, setLoaded] = useState(false);
   const ready = useCallback(() => setLoaded(true), []);
   const failed = useCallback(() => setLoaded(false), []);

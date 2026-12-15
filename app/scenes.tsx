@@ -1,6 +1,6 @@
 "use client";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Points, PointMaterial } from "@react-three/drei";
+import { PointMaterial } from "@react-three/drei/core/PointMaterial.js";
 import type { MotionValue } from "motion/react";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
@@ -41,12 +41,17 @@ function Stars({
     () => particles(mobile ? 10000 : 34000),
     [mobile],
   );
-  const { viewport } = useThree();
+  const viewportWidth = useThree((state) => state.viewport.width);
+  const viewportHeight = useThree((state) => state.viewport.height);
+  const previousAdvance = useRef(-1);
   useFrame(({ pointer, camera }, dt) => {
     const advance = dive.get();
-    camera.position.z = 10 - 8.95 * advance;
-    camera.position.y = -0.28 * advance;
-    camera.lookAt(0, 0, 0);
+    if (advance !== previousAdvance.current) {
+      camera.position.z = 10 - 8.95 * advance;
+      camera.position.y = -0.28 * advance;
+      camera.lookAt(0, 0, 0);
+      previousAdvance.current = advance;
+    }
     const group = galaxy.current;
     // Resuming a paused frame loop must not fast-forward pointer damping.
     const step = Math.min(dt, 0.05);
@@ -67,15 +72,18 @@ function Stars({
   return (
     <group
       rotation={[0, 0, 0.34]}
-      scale={Math.max(viewport.width / 12, viewport.height / 10)}
+      scale={Math.max(viewportWidth / 12, viewportHeight / 10)}
     >
       <group ref={galaxy} rotation={[0.32, 0, 0]}>
-        <Points
-          positions={positions}
-          colors={colors}
-          stride={3}
-          frustumCulled={false}
-        >
+        <points frustumCulled={false}>
+          <bufferGeometry>
+            {/* Positions and colors stay fixed while the parent group rotates. */}
+            <bufferAttribute
+              attach="attributes-position"
+              args={[positions, 3]}
+            />
+            <bufferAttribute attach="attributes-color" args={[colors, 3]} />
+          </bufferGeometry>
           <PointMaterial
             vertexColors
             transparent
@@ -85,11 +93,39 @@ function Stars({
             depthWrite={false}
             blending={THREE.AdditiveBlending}
           />
-        </Points>
+        </points>
       </group>
     </group>
   );
 }
+function AdaptiveResolution({ active }: { active: boolean }) {
+  const setDpr = useThree((state) => state.setDpr);
+  const raster = useRef({ frames: 0, elapsed: 0, slowWindows: 0 });
+  useFrame(({ viewport }, delta) => {
+    if (!active) return;
+    const sample = raster.current;
+    // Ignore stalls from tab switches and the first frame after a pause.
+    if (!Number.isFinite(delta) || delta > 0.25) {
+      sample.frames = 0;
+      sample.elapsed = 0;
+      sample.slowWindows = 0;
+      return;
+    }
+    sample.frames++;
+    sample.elapsed += delta;
+    if (sample.elapsed < 0.65) return;
+    sample.slowWindows =
+      sample.elapsed / sample.frames > 0.025 ? sample.slowWindows + 1 : 0;
+    sample.frames = 0;
+    sample.elapsed = 0;
+    if (sample.slowWindows >= 2 && viewport.dpr > 0.75) {
+      setDpr(Math.max(0.75, viewport.dpr - 0.25));
+      sample.slowWindows = 0;
+    }
+  });
+  return null;
+}
+
 export function Galaxy({
   active,
   mobile,
@@ -108,6 +144,7 @@ export function Galaxy({
       camera={{ position: [0, 0, 10], fov: 50 }}
       gl={{ alpha: true, antialias: false, powerPreference: "low-power" }}
     >
+      <AdaptiveResolution active={active} />
       <Stars mobile={mobile} dive={dive} />
     </Canvas>
   );

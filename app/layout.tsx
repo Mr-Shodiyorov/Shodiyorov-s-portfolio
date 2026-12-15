@@ -16,7 +16,7 @@ export const metadata = {
   title: "Shodmuhammad Shodiyorov — Front-end Developer",
   description:
     "Interactive websites, games and experiments by Shodmuhammad Shodiyorov.",
-  icons: { icon: "/logo-for-browser.svg" },
+  icons: { icon: { url: "/favicon-sh.svg", type: "image/svg+xml" } },
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

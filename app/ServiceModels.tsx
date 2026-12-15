@@ -1,7 +1,7 @@
 "use client";
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { RoundedBox } from "@react-three/drei";
+import { RoundedBox } from "@react-three/drei/core/RoundedBox.js";
 import { useEffect, useRef } from "react";
 import type { MotionValue } from "motion/react";
 import { Shape, Group, CubicBezierCurve3, Vector3 } from "three";
@@ -220,7 +220,7 @@ export default function ServiceModels(props: Props) {
   return (
     <Canvas
       orthographic
-      resize={{ offsetSize: true }}
+      resize={{ scroll: false, offsetSize: true }}
       camera={{ position: [0, 0, 12], zoom: 80, far: 100 }}
       dpr={[1, 1.35]}
       frameloop="demand"

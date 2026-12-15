@@ -132,6 +132,7 @@ export function WorkGallery({
               <motion.img
                 key={item.id}
                 src={item.image}
+                decoding="async"
                 draggable={false}
                 alt=""
                 initial={false}

@@ -46,8 +46,9 @@ function createTrail(root: HTMLSpanElement, area: HTMLElement) {
   canvas.setAttribute("aria-hidden", "true");
   area.append(canvas);
   const ctx = canvas.getContext("2d");
-  let pixels: Pixel[] = [],
-    frame = 0,
+  const pixels: Pixel[] = [];
+  let lastPaint: [number, number, number, number] | undefined;
+  let frame = 0,
     last = "",
     pointer: { x: number; y: number } | null = null;
   const clear = () => {
@@ -137,21 +138,31 @@ function createTrail(root: HTMLSpanElement, area: HTMLElement) {
       update(now);
     }
     if (!ctx) return;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (lastPaint) ctx.clearRect(...lastPaint);
     const ratio = Math.min(expanded ? 1 : 2, window.devicePixelRatio || 1);
-    pixels = pixels.filter((p) => now - p.born < lifetime);
+    let live = 0;
+    let left = Infinity,
+      top = Infinity,
+      right = -Infinity,
+      bottom = -Infinity;
     for (const p of pixels) {
       const remaining = 1 - (now - p.born) / lifetime;
+      if (remaining <= 0) continue;
+      pixels[live++] = p;
       const size = Math.ceil(6 * ratio * remaining);
+      const x = Math.round(p.x * ratio - size / 2);
+      const y = Math.round(p.y * ratio - size / 2);
       ctx.fillStyle = p.color;
       ctx.globalAlpha = remaining;
-      ctx.fillRect(
-        Math.round(p.x * ratio - size / 2),
-        Math.round(p.y * ratio - size / 2),
-        size,
-        size,
-      );
+      ctx.fillRect(x, y, size, size);
+      left = Math.min(left, x);
+      top = Math.min(top, y);
+      right = Math.max(right, x + size);
+      bottom = Math.max(bottom, y + size);
     }
+    pixels.length = live;
+    // Repaint only the area occupied by the previous trail.
+    lastPaint = live ? [left, top, right - left, bottom - top] : undefined;
     if (pixels.length) frame = requestAnimationFrame(paint);
   }
   let dirty = false,

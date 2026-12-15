@@ -215,7 +215,7 @@ function MediaCard({
             src={video}
           />
         ) : (
-          <img src={image} alt="" loading="lazy" />
+          <img src={image} alt="" loading="lazy" decoding="async" />
         )}
       </span>
     </motion.button>
