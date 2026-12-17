@@ -848,44 +848,8 @@ dialog.work-reveal[open] {
   pointer-events: none;
 }
 
-.services-transition {
-  height: 177svh;
-  background: linear-gradient(#0a0a0a, #070707);
-}
-.services-transition-stage {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  isolation: isolate;
-  overflow: clip;
-  display: grid;
-  place-items: center;
-}
-.services-transition-type {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  max-width: 96%;
-  column-gap: 0.22em;
-  font: 500 min(12.5vw, 28svh)/0.94 var(--display);
-  letter-spacing: -0.075em;
-  text-transform: uppercase;
-  color: #fafafa;
-}
-.services-transition-word {
-  display: flex;
-  overflow: clip;
-  padding: 0 0.07em 0.14em;
-}
 #contact {
   border-top: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .services-transition {
-    display: none;
-  }
 }
 
 .hero-runway {

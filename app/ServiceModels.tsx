@@ -8,7 +8,6 @@ attribute vec3 position;
 attribute vec4 normalMaterial;
 uniform vec2 turn, pitch;
 uniform vec3 view;
-uniform float reelY;
 varying vec3 normal, viewPosition;
 varying float material;
 vec3 rotate(vec3 v) {
@@ -17,7 +16,6 @@ vec3 rotate(vec3 v) {
 }
 void main() {
   vec3 p = rotate(position / 8192.0);
-  p.y += reelY;
   normal = rotate(normalMaterial.xyz);
   material = normalMaterial.w;
   viewPosition = vec3(p.xy * view.z, p.z);
@@ -129,28 +127,26 @@ function renderer(gl: WebGLRenderingContext, mesh: MeshData) {
 
   const turn = gl.getUniformLocation(program, "turn");
   const pitch = gl.getUniformLocation(program, "pitch");
-  const reelY = gl.getUniformLocation(program, "reelY");
   const view = gl.getUniformLocation(program, "view");
+  const initialYaw = [0.14, -0.3, 0.17, -0.48];
   return {
-    draw(width: number, height: number, offset: number, progress: number) {
+    draw(width: number, height: number, progress: number) {
+      const chapter = progress * initialYaw.length;
+      const index = Math.min(initialYaw.length - 1, Math.floor(chapter));
+      const angle = (chapter - index - 0.5) * Math.PI * 0.56;
+      const yaw = angle + initialYaw[index];
+      const tilt = 0.2 * Math.sin(angle);
+      const scale = Math.min(width, height * 1.3) / 2.15;
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      gl.uniform3f(view, 1 / 3, width / (height * 3), width / 480);
-      for (let index = 0; index < 4; index++) {
-        const delta = offset - index;
-        if (Math.abs(delta) >= 1.75) continue;
-        const angle = (progress - (index + 0.5) / 4) * Math.PI * 2;
-        const yaw = angle + [0.14, -0.3, 0.17, -0.48][index];
-        const tilt = 0.11 * Math.sin(angle);
-        gl.uniform2f(turn, Math.cos(yaw), Math.sin(yaw));
-        gl.uniform2f(pitch, Math.cos(tilt), Math.sin(tilt));
-        gl.uniform1f(reelY, delta * 4);
-        gl.drawElements(
-          gl.TRIANGLES,
-          mesh.ranges[index * 2 + 1],
-          gl.UNSIGNED_SHORT,
-          mesh.ranges[index * 2] * 2,
-        );
-      }
+      gl.uniform3f(view, scale / width, scale / height, width / 480);
+      gl.uniform2f(turn, Math.cos(yaw), Math.sin(yaw));
+      gl.uniform2f(pitch, Math.cos(tilt), Math.sin(tilt));
+      gl.drawElements(
+        gl.TRIANGLES,
+        mesh.ranges[index * 2 + 1],
+        gl.UNSIGNED_SHORT,
+        mesh.ranges[index * 2] * 2,
+      );
     },
     dispose() {
       gl.deleteBuffer(vertices);
@@ -161,12 +157,10 @@ function renderer(gl: WebGLRenderingContext, mesh: MeshData) {
 }
 
 export function ServiceModels({
-  position,
   progress,
   ready,
   failed,
 }: {
-  position: MotionValue<number>;
   progress: MotionValue<number>;
   ready: () => void;
   failed: () => void;
@@ -188,7 +182,7 @@ export function ServiceModels({
     function paint() {
       frame = 0;
       if (!gl || !scene || gl.isContextLost() || !width || !height) return;
-      scene.draw(width, height, position.get(), progress.get());
+      scene.draw(width, height, progress.get());
       if (first) {
         first = false;
         revealFrame = requestAnimationFrame(ready);
@@ -234,14 +228,12 @@ export function ServiceModels({
 
     const observer = new ResizeObserver(resize);
     observer.observe(canvas);
-    const stopPosition = position.on("change", queue);
     const stopProgress = progress.on("change", queue);
     canvas.addEventListener("webglcontextlost", lose);
     canvas.addEventListener("webglcontextrestored", restore);
     return () => {
       disposed = true;
       observer.disconnect();
-      stopPosition();
       stopProgress();
       cancelAnimationFrame(frame);
       cancelAnimationFrame(revealFrame);
@@ -249,7 +241,7 @@ export function ServiceModels({
       canvas.removeEventListener("webglcontextrestored", restore);
       scene?.dispose();
     };
-  }, [position, progress, ready, failed]);
+  }, [progress, ready, failed]);
 
   return <canvas ref={surface} />;
 }

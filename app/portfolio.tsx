@@ -24,7 +24,6 @@ import { ArrowDown } from "lucide-react";
 import { WorkGallery } from "./WorkGallery";
 import { Roll } from "./kinetic";
 import { Capabilities } from "./Services";
-import { ServicesTransition } from "./ServicesTransition";
 import { AboutPaperEdge, Story } from "./story";
 import { LanguageReveal } from "./LanguagePicker";
 import { Loader } from "./Loader";
@@ -487,7 +486,6 @@ export default function Portfolio({
           </section>
         </div>
         <Gallery lang={lang} initialId={initialId} />
-        <ServicesTransition forwardTitle={c.stack} backwardTitle={c.title} />
         <Capabilities lang={lang} models={enabled} />
         <AboutPaperEdge />
         <Story lang={lang} />
