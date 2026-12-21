@@ -2,6 +2,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import "./studio.css";
 import "./chapters.css";
+import "./play.css";
 const body = localFont({
   src: "../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2",
   weight: "200 800",

@@ -1,28 +1,16 @@
 "use client";
-import {
-  animate,
-  type MotionValue,
-  motion,
-  useInView,
-  useScroll,
-  useTransform,
-  useMotionValueEvent,
-  useMotionValue,
-  useReducedMotion,
-} from "motion/react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { copy, studio, type Language } from "./content";
-import { KineticPixelText } from "./KineticPixelText";
-import { ServiceModels } from "./ServiceModels";
-
+import { useRef, useLayoutEffect, useState, useSyncExternalStore } from "react";
+import { useInView } from "motion/react";
+import { copy, type Language } from "./content";
+import { Alpine, Machine, Shop } from "./BuildDemos";
+import { PaddleGame } from "./PaddleGame";
+import { exhibition } from "./exhibition";
 const tech = [
   "HTML5　/　CSS3",
   "React　/　TypeScript",
   "JavaScript　/　useReducer",
   "React　/　Tailwind CSS",
 ];
-const ease = [0.22, 0.76, 0.23, 1] as const;
 
 const notes = {
   en: [
@@ -45,146 +33,141 @@ const notes = {
   ],
 };
 
-const accents = ["#548aff", "#9964ff", "#ff6847", "#35c6af"];
-const stops = [0.125, 0.375, 0.625, 0.875];
-
-// Split compound titles at their natural break, including Russian nonbreaking hyphens.
-function lines(title: string) {
-  const boundary = title.search(/[ ‑-]/);
-  return boundary < 0 ? [title, ""] : [
-    title.slice(0, boundary + Number(title[boundary] !== " ")),
-    title.slice(boundary + 1),
-  ];
+const preference = "(prefers-reduced-motion: reduce)";
+function subscribe(fn: () => void) {
+  const m = matchMedia(preference);
+  m.addEventListener("change", fn);
+  return () => m.removeEventListener("change", fn);
 }
-
-function LightRibbon({ progress }: { progress: MotionValue<number> }) {
-  const rotate = useTransform(progress, [0, 1], [-18, 20]);
-  const y = useTransform(progress, stops, ["-4%", "6%", "-6%", "4%"]);
+function Label({ lang, i }: { lang: Language; i: number }) {
+  const title =
+    lang === "en" && i === 3 ? "Online stores" : copy[lang].services[i];
+  const cut = title.search(/[ ‑-]/);
   return (
-    <motion.svg aria-hidden className="build-ribbon" viewBox="0 0 1400 600"
-      preserveAspectRatio="none" style={{ rotate, y }}>
-      {Array.from({ length: 42 }, (_, i) => (
-        <path key={i} fill="none" stroke="currentColor" strokeWidth="1.2"
-          opacity={0.15 + i / 75}
-          d={`M-40 ${130 + i * 9} C400 ${790 - i * 16} 820 ${-200 + i * 19} 1440 ${370 - i * 6}`} />
-      ))}
-    </motion.svg>
+    <div className={"wall wall-" + i}>
+      <h3 aria-label={title}>
+        <span>{title.slice(0, cut + Number(title[cut] !== " "))}</span>{" "}
+        <em>{title.slice(cut + 1)}</em>
+      </h3>
+      <div className="caption">
+        <p>{notes[lang][i]}</p>
+        <span>{tech[i]}</span>
+      </div>
+    </div>
   );
 }
-
-export function Capabilities({
-  lang,
-  models,
-}: {
-  lang: Language;
-  models: boolean;
-}) {
-  const track = useRef<HTMLElement>(null);
-  const stage = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
-  const liveModels = models && !reduced;
-  const nearby = useInView(track, { margin: "1600px", once: true });
-  const [loaded, setLoaded] = useState(false);
-  const ready = useCallback(() => setLoaded(true), []);
-  const failed = useCallback(() => setLoaded(false), []);
-  const c = copy[lang];
-  const [index, setIndex] = useState(0);
-  const { scrollYProgress: arrival } = useScroll({
-    target: track,
-    offset: ["start end", "start start"],
-  });
-  const { scrollYProgress: progress } = useScroll({
-    target: track,
-    offset: ["start start", "end end"],
-  });
-  useMotionValueEvent(progress, "change", (value) => {
-    if (!reduced) setIndex(Math.min(3, Math.floor(value * 4)));
-  });
-
-  const lift = useTransform(arrival, [0.1, 1], ["-28%", "0%"]);
-  const opening = useTransform(arrival, [0.08, 0.85], [0, 1]);
-  const spread = useTransform(arrival, [0.12, 1], [0.36, 1]);
-  // Let the incoming poster settle even if scrolling stops on a chapter boundary.
-  const fold = useMotionValue(0);
-  const previous = useRef(index);
-  useEffect(() => {
-    const direction = Math.sign(index - previous.current);
-    previous.current = index;
-    if (reduced || !direction) {
-      fold.set(0);
-      return;
-    }
-    fold.set(direction);
-    const turn = animate(fold, 0, { duration: 0.62, ease });
-    return () => turn.stop();
-  }, [index, reduced, fold]);
-  const opacity = useTransform(fold, value => 1 - Math.abs(value));
-  const rotateX = useTransform(fold, [-1, 1], [72, -72]);
-  const x = useTransform(fold, [-1, 1], ["-18%", "18%"]);
-  const scale = useTransform(opacity, [0, 1], [0.48, 1]);
-  const title = lang === "en" && index === 3 ? "Online stores" : c.services[index];
-  const [first, second] = lines(title);
-
-  function go(direction: number) {
-    const next = (index + direction + stops.length) % stops.length;
-    if (reduced) {
-      setIndex(next);
-      return;
-    }
-    const section = track.current;
-    const viewport = stage.current;
-    if (!section || !viewport) return;
-    window.scrollTo({
-      top: window.scrollY + section.getBoundingClientRect().top +
-        (section.offsetHeight - viewport.offsetHeight) * stops[next],
-      behavior: "smooth",
-    });
-  }
-
+function Opening({ lang }: { lang: Language }) {
+  const c = copy[lang].stack.toUpperCase();
+  const split = c.lastIndexOf(" ");
   return (
-    <section id="stack" ref={track} aria-labelledby="services-title">
-      <div className="service-stage" ref={stage} data-lang={lang}>
-        <motion.div className="build-scene" style={{ y: lift, opacity: opening }}>
-          <motion.div className="build-light" style={{ scaleY: spread }}
-            animate={{ color: accents[index] }} transition={{ duration: reduced ? 0 : 0.65, ease }}>
-            <LightRibbon progress={progress} />
-          </motion.div>
-          <div className="build-top">
-            <h2 id="services-title">{c.stack}</h2>
-            <span>0{index + 1} / 04</span>
-          </div>
-          <div className="build-art" data-chapter={index}>
-            <h3 aria-label={title}>
-              <motion.span className="build-first" style={{ rotateX, opacity }}>
-                <KineticPixelText>{first}</KineticPixelText>
-              </motion.span>
-              <motion.em className="build-second" style={{ x, opacity }}>
-                <KineticPixelText>{second}</KineticPixelText>
-              </motion.em>
-            </h3>
-            <motion.div className="build-object" aria-hidden
-              data-loaded={liveModels && loaded} style={{ scale, opacity }}>
-              <div className={`build-poster still-${index}`} />
-              {liveModels && nearby && (
-                <ServiceModels progress={progress} ready={ready} failed={failed} />
-              )}
-            </motion.div>
-          </div>
-          <div className="build-bottom">
-            <div aria-live="polite">
-              <motion.div key={index} initial={reduced ? false : { opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease }}>
-                <small>{tech[index]}</small>
-                <p>{notes[lang][index]}</p>
-              </motion.div>
+    <h2
+      className="film-title"
+      id="services-title"
+      aria-label={copy[lang].stack}
+    >
+      {[c.slice(0, split), c.slice(split + 1)].map((word, j) => (
+        <span key={j}>
+          {Array.from(word, (ch, i) => (
+            <b key={i} data-gap={ch === " " ? true : undefined}>
+              {ch === " " ? "\u00a0" : ch}
+            </b>
+          ))}
+          {j === 1 && (
+            <i className="rosette">
+              {Array.from({ length: 8 }, (_, i) => (
+                <u key={i} style={{ rotate: i * 22.5 + "deg" }} />
+              ))}
+            </i>
+          )}
+        </span>
+      ))}
+    </h2>
+  );
+}
+export function Capabilities({ lang }: { lang: Language }) {
+  const root = useRef<HTMLElement>(null);
+  const game = useRef<HTMLDivElement>(null);
+  const reduced = useSyncExternalStore(
+    subscribe,
+    () => matchMedia(preference).matches,
+    () => false,
+  );
+  const playing = useInView(game);
+  const [scene, setScene] = useState(-1);
+  useLayoutEffect(() => {
+    if (!reduced) return exhibition(root.current!, setScene);
+  }, [lang, reduced]);
+  const gameDemo = (
+    <div ref={game} className="arena" inert={!reduced && scene !== 2}>
+      <PaddleGame
+        active={playing && (reduced || scene === 2)}
+        lang={lang}
+        reduced={reduced}
+      />
+    </div>
+  );
+  const heading = <Opening lang={lang} />;
+  return (
+    <section
+      id="stack"
+      className="exhibition"
+      data-lang={lang}
+      data-static={reduced}
+      data-scene={scene}
+      ref={root}
+      aria-labelledby="services-title"
+    >
+      {reduced ? (
+        <>
+          {heading}
+          {[
+            <Alpine key="alp" lang={lang} />,
+            <Machine key="ins" lang={lang} reduced />,
+            gameDemo,
+            <Shop key="shop" lang={lang} />,
+          ].map((demo, i) => (
+            <article key={i}>
+              <Label lang={lang} i={i} />
+              {demo}
+            </article>
+          ))}
+        </>
+      ) : (
+        <div className="film-stage">
+          <div className="aperture">
+            {heading}
+            <div className="registration" aria-hidden>
+              <span>{copy[lang].stack}</span>
+              <i />
+              <span>0{Math.max(0, scene) + 1}　/　04</span>
             </div>
-            <div className="build-controls">
-              <button aria-label={studio[lang].prev} onClick={() => go(-1)}><ArrowLeft /></button>
-              <button aria-label={studio[lang].next} onClick={() => go(1)}><ArrowRight /></button>
+            {[0, 1, 2, 3].map((i) => (
+              <Label key={i} i={i} lang={lang} />
+            ))}
+            <div className="gauge" aria-hidden>
+              <i />
+              <i />
+              <i />
+              <i />
+            </div>
+            <div className="camera">
+              <div className="rig" inert={scene !== 1}>
+                <Machine lang={lang} reduced={false} />
+              </div>
+              {gameDemo}
+              <div className="fragments" aria-hidden>
+                {Array.from({ length: 12 }, (_, i) => (
+                  <i key={i} />
+                ))}
+              </div>
+            </div>
+            <div className="shop-zone" inert={scene !== 3}>
+              <Shop lang={lang} />
             </div>
           </div>
-        </motion.div>
-      </div>
+          <div className="film-rule" />
+        </div>
+      )}
     </section>
   );
 }
