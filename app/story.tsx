@@ -167,12 +167,14 @@ export function Story({ lang }: { lang: Language }) {
             style={{ rotate: reduced ? -4 : rotation }}
           >
             <motion.span
-              className="lp"
+              className="record-track"
               style={{ x: reduced ? "39%" : discX }}
               aria-hidden
             >
-              <span className="grooves">
-                <span>Sh.</span>
+              <span className="lp">
+                <span className="grooves">
+                  <span>Sh.</span>
+                </span>
               </span>
             </motion.span>
             <motion.span

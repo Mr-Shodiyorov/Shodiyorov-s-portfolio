@@ -1,35 +1,35 @@
 "use client";
-import { useRef, useLayoutEffect, useState, useSyncExternalStore } from "react";
+import { lazy, Suspense, useRef, useLayoutEffect, useState, useSyncExternalStore } from "react";
 import { useInView } from "motion/react";
 import { copy, type Language } from "./content";
-import { Alpine, Machine, Shop } from "./BuildDemos";
-import { PaddleGame } from "./PaddleGame";
+import { Alpine, type DemoProps } from "./BuildDemos";
+
 import { exhibition } from "./exhibition";
-const tech = [
-  "HTML5　/　CSS3",
-  "React　/　TypeScript",
-  "JavaScript　/　useReducer",
-  "React　/　Tailwind CSS",
+const demos = [
+  lazy(() => import("./BeatMachine")),
+  lazy(() => import("./NightRun")),
+  lazy(() => import("./WaveShop")),
 ];
+const tech = ["HTML5　/　CSS3", "React　/　TypeScript", "TypeScript　/　Canvas", "React　/　Motion"];
 
 const notes = {
   en: [
     "Layouts that adapt from a phone to a widescreen display.",
-    "Menus, sliders and controls that respond to every tap and drag.",
-    "Timed quizzes and two-player games you can play in a browser.",
-    "Product browsing, filters and a cart that works on any screen.",
+    "Draw a beat on the pads. Press play to hear your loop.",
+    "Jump the rooftop vents. Tap or press Space to play.",
+    "Pick a finish. Add your headphones to the bag.",
   ],
   uz: [
     "Telefondan keng monitorgacha moslashadigan maketlar.",
-    "Bosish va surishga javob beradigan menyular va slayderlar.",
-    "Brauzerda vaqtga qarshi viktorinalar va ikki kishilik o‘yinlar.",
-    "Har qanday ekranda qulay katalog, filtrlar va savat.",
+    "Padlarda ritm yarating. Tinglash uchun ijroni boshlang.",
+    "To‘siqlardan sakrang. Ekranga teging yoki probelni bosing.",
+    "Rang tanlang va quloqchinni savatga qo‘shing.",
   ],
   ru: [
     "Макеты для любых экранов, от телефона до широкого монитора.",
-    "Меню и слайдеры, которые реагируют на касания и жесты.",
-    "Викторины на время и игры для двоих прямо в браузере.",
-    "Каталог, фильтры и корзина для любого экрана.",
+    "Соберите ритм на пэдах и нажмите «Пуск».",
+    "Перепрыгивайте препятствия касанием или пробелом.",
+    "Выберите цвет и добавьте наушники в корзину.",
   ],
 };
 
@@ -49,8 +49,7 @@ function Letters({ text }: { text: string }) {
   );
 }
 function Label({ lang, i }: { lang: Language; i: number }) {
-  const title =
-    lang === "en" && i === 3 ? "Online stores" : copy[lang].services[i];
+  const title = lang === "en" && i === 3 ? "Online stores" : copy[lang].services[i];
   const cut = title.search(/[ ‑-]/);
   return (
     <div className={"wall wall-" + i}>
@@ -73,11 +72,7 @@ function Opening({ lang }: { lang: Language }) {
   const c = copy[lang].stack.toUpperCase();
   const split = c.lastIndexOf(" ");
   return (
-    <h2
-      className="film-title"
-      id="services-title"
-      aria-label={copy[lang].stack}
-    >
+    <h2 className="film-title" id="services-title" aria-label={copy[lang].stack}>
       {[c.slice(0, split), c.slice(split + 1)].map((word, j) => (
         <span key={j}>
           {Array.from(word, (ch, i) => (
@@ -99,25 +94,19 @@ function Opening({ lang }: { lang: Language }) {
 }
 export function Capabilities({ lang }: { lang: Language }) {
   const root = useRef<HTMLElement>(null);
-  const game = useRef<HTMLDivElement>(null);
+
   const reduced = useSyncExternalStore(
     subscribe,
     () => matchMedia(preference).matches,
     () => false,
   );
-  const playing = useInView(game);
+
   const [scene, setScene] = useState(-1);
   useLayoutEffect(() => {
     if (!reduced) return exhibition(root.current!, setScene);
   }, [lang, reduced]);
-  const gameDemo = (
-    <div ref={game} className="arena" inert={!reduced && scene !== 2}>
-      <PaddleGame
-        active={playing && (reduced || scene === 2)}
-        lang={lang}
-        reduced={reduced}
-      />
-    </div>
+  const demo = (i: number) => (
+    <Demo key={i} lang={lang} i={i} reduced={reduced} active={reduced || scene === i} />
   );
   const heading = <Opening lang={lang} />;
   return (
@@ -133,12 +122,7 @@ export function Capabilities({ lang }: { lang: Language }) {
       {reduced ? (
         <>
           {heading}
-          {[
-            <Alpine key="alp" lang={lang} />,
-            <Machine key="ins" lang={lang} reduced />,
-            gameDemo,
-            <Shop key="shop" lang={lang} reduced />,
-          ].map((demo, i) => (
+          {[<Alpine key="alp" lang={lang} />, demo(1), demo(2), demo(3)].map((demo, i) => (
             <article key={i}>
               <Label lang={lang} i={i} />
               {demo}
@@ -149,16 +133,15 @@ export function Capabilities({ lang }: { lang: Language }) {
         <div className="film-stage">
           <div className="aperture">
             <div className="summit-backdrop" aria-hidden />
-            <div className="film-wash" aria-hidden />
+
             <canvas className="contour-stage" aria-hidden />
             <div className="shutter" aria-hidden>
               {Array.from({ length: 16 }, (_, i) => (
-                <i
-                  key={i}
-                  style={{ backgroundPosition: (100 * i) / 15 + "% center" }}
-                />
+                <i key={i} style={{ backgroundPosition: (100 * i) / 15 + "% center" }} />
               ))}
             </div>
+            {demo(2)}
+            <div className="moon-wipe" aria-hidden />
             {heading}
             <div className="registration" aria-hidden>
               <span>{copy[lang].stack}</span>
@@ -175,23 +158,40 @@ export function Capabilities({ lang }: { lang: Language }) {
               <i />
             </div>
             <div className="camera">
-              <div className="rig" inert={scene !== 1}>
-                <Machine lang={lang} reduced={false} />
-              </div>
-              {gameDemo}
-              <div className="fragments" aria-hidden>
-                {Array.from({ length: 12 }, (_, i) => (
-                  <i key={i} />
+              <div className="rig">
+                {[0, 1, 2].map((i) => (
+                  <div className="plane" key={i}>
+                    <div className="pane">
+                      <div className="facade" style={{ left: -100 * i + "%" }}>
+                        <Alpine lang={lang} />
+                      </div>
+                    </div>
+                  </div>
                 ))}
               </div>
             </div>
-            <div className="shop-zone" inert={scene !== 3}>
-              <Shop lang={lang} reduced={false} />
-            </div>
+            {demo(1)}
+            {demo(3)}
           </div>
           <div className="film-rule" />
         </div>
       )}
     </section>
+  );
+}
+
+function Demo({ i, lang, reduced, active }: DemoProps & { i: number }) {
+  const node = useRef<HTMLDivElement>(null);
+  const loaded = useInView(node, { once: true, margin: "400px" });
+  const visible = useInView(node);
+  const Content = demos[i - 1];
+  return (
+    <div ref={node} className={["", "beat-stage", "run-stage", "wave-stage"][i]} inert={!active}>
+      {loaded && (
+        <Suspense fallback={null}>
+          <Content lang={lang} reduced={reduced} active={active && visible} />
+        </Suspense>
+      )}
+    </div>
   );
 }

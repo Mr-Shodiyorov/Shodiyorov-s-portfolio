@@ -53,7 +53,7 @@ export function exhibition(root: HTMLElement, change: (i: number) => void) {
           trigger: root,
           start: "top 38%",
           end: "bottom bottom",
-          scrub: 0.78,
+          scrub: true,
           onUpdate(self) {
             lean(gsap.utils.clamp(-3, 3, self.getVelocity() * 0.0007));
             relax.restart(true);
@@ -62,8 +62,7 @@ export function exhibition(root: HTMLElement, change: (i: number) => void) {
         onUpdate() {
           const t = tl.time();
           render(t);
-          const current =
-            t < 15 || t > 96 ? -1 : t < 37 ? 0 : t < 57 ? 1 : t < 78 ? 2 : 3;
+          const current = t < 15 || t > 93 ? -1 : t < 37 ? 0 : t < 56 ? 1 : t < 76 ? 2 : 3;
           if (previous !== current) {
             previous = current;
             change(current);
@@ -71,12 +70,7 @@ export function exhibition(root: HTMLElement, change: (i: number) => void) {
         },
       });
       // Registration line, aperture and type moving through the focal plane.
-      tl.fromTo(
-        ".film-rule",
-        { scaleX: 0 },
-        { scaleX: 1, duration: 2.6, ease: "power2.out" },
-        0,
-      )
+      tl.fromTo(".film-rule", { scaleX: 0 }, { scaleX: 1, duration: 2.6, ease: "power2.out" }, 0)
         .to(".film-rule", { autoAlpha: 0, duration: 1 }, 2.8)
         .fromTo(
           ".aperture",
@@ -102,17 +96,9 @@ export function exhibition(root: HTMLElement, change: (i: number) => void) {
           { rotation: 35, scale: 1, duration: 3.4, ease: "back.out(1.4)" },
           2.8,
         )
-        .to(
-          ".film-title",
-          { scale: 1.055, duration: 4.8, ease: "sine.inOut" },
-          5,
-        )
+        .to(".film-title", { scale: 1.055, duration: 4.8, ease: "sine.inOut" }, 5)
         .to(".film-title", { scale: 0.93, rotation: -2, duration: 1.8 }, 9.8)
-        .to(
-          ".film-title",
-          { scale: 1.55, rotation: 4, duration: 5.5, ease: "power2.in" },
-          11.6,
-        )
+        .to(".film-title", { scale: 1.55, rotation: 4, duration: 5.5, ease: "power2.in" }, 11.6)
         .to(
           ".film-title b",
           {
@@ -139,12 +125,7 @@ export function exhibition(root: HTMLElement, change: (i: number) => void) {
           12,
         )
         .from(".registration", { autoAlpha: 0, y: -18, duration: 3 }, 15)
-        .fromTo(
-          ".registration i",
-          { scaleX: 0 },
-          { scaleX: 1, duration: 80, ease: "none" },
-          15,
-        )
+        .fromTo(".registration i", { scaleX: 0 }, { scaleX: 1, duration: 80, ease: "none" }, 15)
         .to(".registration", { autoAlpha: 0, duration: 3 }, 93);
 
       // Each face travels at a different depth. A separate mask catches
@@ -160,11 +141,14 @@ export function exhibition(root: HTMLElement, change: (i: number) => void) {
         tl.set(wall, { visibility: "hidden" }, 0)
           .set(wall, { visibility: "visible" }, start - 0.1)
           .set(wall, { visibility: "hidden" }, end + 1);
+        if (i > 0) {
+          sceneType(tl, wall, title, start, end, i);
+          continue;
+        }
         tl.fromTo(
           title,
           {
-            clipPath:
-              i === 1 ? "inset(-20% 100% -20% 0%)" : "inset(100% -20% 0% -20%)",
+            clipPath: "inset(100% -20% 0% -20%)",
           },
           {
             clipPath: "inset(-25% -25% -25% -25%)",
@@ -177,13 +161,9 @@ export function exhibition(root: HTMLElement, change: (i: number) => void) {
           .fromTo(
             letters,
             {
-              yPercent: (n) =>
-                i === 1 ? 0 : i === 3 ? (n % 2 ? 95 : -95) : 110,
-              xPercent: i === 1 ? -110 : 0,
-              rotationX: i === 2 ? -105 : 0,
-              rotationY: i === 3 ? 92 : 0,
-              rotation: i === 0 ? 12 : 0,
-              transformOrigin: i === 2 ? "50% 100%" : "0% 50%",
+              yPercent: 110,
+              rotation: 12,
+              transformOrigin: "0% 50%",
             },
             {
               rotationX: 0,
@@ -192,7 +172,7 @@ export function exhibition(root: HTMLElement, change: (i: number) => void) {
               yPercent: 0,
               rotation: 0,
               duration: 3.9,
-              stagger: { amount: 2, from: i === 2 ? "center" : "start" },
+              stagger: { amount: 2, from: "start" },
               ease: "power3.out",
             },
             start,
@@ -221,12 +201,10 @@ export function exhibition(root: HTMLElement, change: (i: number) => void) {
           .to(
             letters,
             {
-              rotationX: i === 1 ? -92 : 0,
-              rotationY: i === 0 ? 85 : 0,
-              yPercent: i === 3 ? 110 : -115,
-              xPercent: i === 2 ? -75 : 0,
+              rotationY: 85,
+              yPercent: -115,
               duration: 3.1,
-              stagger: { amount: 1.7, from: i % 2 ? "end" : "center" },
+              stagger: { amount: 1.7, from: "center" },
               ease: "power2.in",
             },
             end - 4.2,
@@ -271,56 +249,23 @@ export function exhibition(root: HTMLElement, change: (i: number) => void) {
         },
         14,
       )
-        .fromTo(
-          ".summit-backdrop",
-          { autoAlpha: 0 },
-          { autoAlpha: 1, duration: 4 },
-          14,
-        )
-        .to(
-          ".summit-backdrop",
-          { scale: 1, yPercent: -4, duration: 10, ease: "sine.inOut" },
-          22,
-        )
+        .fromTo(".summit-backdrop", { autoAlpha: 0 }, { autoAlpha: 1, duration: 4 }, 14)
+        .to(".summit-backdrop", { scale: 1, yPercent: -4, duration: 10, ease: "sine.inOut" }, 22)
         .to(".summit-backdrop", { autoAlpha: 0, scale: 1.3, duration: 5 }, 32);
 
       const desktop = Math.min(w * (slim ? 0.85 : 0.47), h * 0.8);
       const tablet = Math.min(desktop * 0.74, h * 0.44);
       const phone = Math.min(w * 0.42, h * 0.236);
-      const mech = Math.min(
-        w * (slim ? 0.73 : 0.385),
-        h * (slim ? 0.49 : 0.57),
-      );
+      const mech = Math.min(w * (slim ? 0.73 : 0.385), h * (slim ? 0.49 : 0.57));
       const mx = slim ? 0 : w * 0.183,
         my = slim ? h * 0.045 : 0;
-      const courtW = Math.min(w * (slim ? 0.91 : 0.53), h * 1.05),
-        courtH = Math.min(
-          h * (slim ? 0.384 : 0.46),
-          courtW * (slim ? 0.87 : 0.55),
-        );
       const pose = (width: number, height: number, x: number, y: number) => ({
         width,
         height,
         x: x - width / 2,
         y: y - height / 2,
       });
-      const parts = [
-        pose(
-          mech * 0.78,
-          mech * 0.205,
-          mx - mech * (slim ? 0.19 : 0.54),
-          my + mech * (slim ? 0.47 : 0.42),
-        ),
-        pose(mech * 0.38, mech * 0.38, mx, my),
-        pose(
-          mech * 0.235,
-          mech * 0.39,
-          mx + mech * (slim ? 0.43 : 0.48),
-          my - mech * (slim ? 0.155 : 0.25),
-        ),
-      ];
-      // The photograph fans out into a physical iris. Its strips pivot
-      // around the future dial centre before disappearing under the vanes.
+      // Fan the photograph into the sequencer.
       const blades = get(".shutter i");
       const bladeWidth = Math.max(14, phone / blades.length);
       const bladeHeight = Math.min(0.385 * h, mech * 0.77);
@@ -378,34 +323,9 @@ export function exhibition(root: HTMLElement, change: (i: number) => void) {
             38.1 + delay,
           );
       });
-      tl.fromTo(
-        ".shutter",
-        { rotation: 0 },
-        { rotation: 132, duration: 8.8, ease: "sine.inOut" },
-        33,
-      )
+      tl.fromTo(".shutter", { rotation: 0 }, { rotation: 132, duration: 8.8, ease: "sine.inOut" }, 33)
         .to(".shutter", { x: mx, y: my, duration: 4.2 }, 34)
-        .fromTo(
-          ".film-wash",
-          { clipPath: "circle(0% at 50% 50%)" },
-          {
-            clipPath: "circle(76% at 50% 50%)",
-            duration: 6.6,
-            ease: "power3.inOut",
-          },
-          53.2,
-        )
-        .to(
-          ".film-wash",
-          { clipPath: "circle(0% at 50% 50%)", duration: 7 },
-          71,
-        )
-        .fromTo(
-          ".camera",
-          { z: -180 },
-          { z: 0, duration: 7.2, ease: "power3.out" },
-          14,
-        )
+        .fromTo(".camera", { z: -180 }, { z: 0, duration: 7.2, ease: "power3.out" }, 14)
         .to(".camera", { z: 100, duration: 5, ease: "sine.inOut" }, 26)
         .to(".camera", { z: 0, duration: 8 }, 31)
         .to(".camera", { z: 135, duration: 5.4 }, 50)
@@ -431,14 +351,6 @@ export function exhibition(root: HTMLElement, change: (i: number) => void) {
         const browser = (width: number, height: number) =>
           pose(width / 3 + 0.45, height, (side * width) / 3, h * 0.034);
         const aligned = { rotationX: 0, rotationY: 0, rotation: 0, z: 0 };
-        const bar = side
-          ? pose(
-              courtW * 0.013,
-              courtH * 0.22,
-              side * courtW * 0.46,
-              side * courtH * 0.15,
-            )
-          : pose(courtW * 0.024, courtW * 0.024, courtW * 0.22, -courtH * 0.26);
         tl.fromTo(
           el,
           {
@@ -486,237 +398,14 @@ export function exhibition(root: HTMLElement, change: (i: number) => void) {
               duration: 4,
             },
             32,
-          )
-          .to(
-            el,
-            {
-              ...parts[i],
-              ...aligned,
-              z: 14,
-              rotation: i === 0 ? -7 : i === 2 ? 12 : 0,
-              duration: 5.8,
-              ease: "power3.inOut",
-            },
-            36,
-          )
-          .to(
-            el,
-            {
-              ...bar,
-              ...aligned,
-              rotation: -90,
-              x: bar.y + bar.height / 2 - bar.width / 2,
-              y: -(bar.x + bar.width / 2) - bar.height / 2,
-              duration: 6.6,
-            },
-            52.4,
           );
       });
       tl.to(".pane", { autoAlpha: 0, rotationY: 90, duration: 2.8 }, 32.8)
-        .fromTo(
-          ".part",
-          { autoAlpha: 0, rotationX: -75 },
-          { autoAlpha: 1, rotationX: 0, duration: 3 },
-          36,
-        )
-        .fromTo(
-          ".mechanism",
-          {
-            width: mech,
-            height: mech,
-            x: -mech / 2,
-            y: -mech / 2,
-            scale: 0.05,
-            rotation: -110,
-            autoAlpha: 0,
-          },
-          {
-            x: mx - mech / 2,
-            y: my - mech / 2,
-            rotation: 0,
-            scale: 1,
-            autoAlpha: 1,
-            duration: 7.7,
-          },
-          33.3,
-        )
-        .to(".mechanism", { rotation: 88, duration: 11, ease: "none" }, 41)
-        .to(
-          ".mechanism",
-          {
-            x: -mech / 2,
-            y: -mech / 2,
-            scale: 1.28,
-            rotation: 170,
-            duration: 4,
-          },
-          52,
-        )
-        .to(".mechanism", { scale: 0.45, autoAlpha: 0, duration: 3 }, 56)
-        .to(".instrument", { rotation: 90, rotationX: 0, duration: 7 }, 52)
-        .to(".rig", { rotationX: 48, scale: 0.8, duration: 3 }, 52)
-        .to(".rig", { rotationX: 0, scale: 1, duration: 4 }, 55)
-        .to(".part", { autoAlpha: 0, duration: 1.6 }, 55)
-        .fromTo(
-          ".plane",
-          { backgroundColor: "rgba(235,238,246,0)" },
-          { backgroundColor: "#ebeeef", duration: 1.8 },
-          54.6,
-        )
-        .to(".plane", { autoAlpha: 0, duration: 1 }, 59)
-        .fromTo(
-          ".arena",
-          {
-            width: courtW,
-            height: courtH,
-            clipPath: "circle(0% at 50% 50%)",
-            scaleY: 0.54,
-            rotationX: 65,
-            rotation: -28,
-            autoAlpha: 0,
-          },
-          {
-            clipPath: "circle(76% at 50% 50%)",
-            scaleY: 1,
-            rotationX: 0,
-            rotation: 0,
-            autoAlpha: 1,
-            duration: 5.5,
-            ease: "power3.inOut",
-          },
-          55,
-        )
-        .from(
-          ".court > *",
-          { autoAlpha: 0, duration: 1.8, stagger: 0.25 },
-          58.2,
-        )
-        .to(
-          ".arena",
-          { rotationX: 5, rotationY: -4, scale: 0.97, duration: 3.2 },
-          68.4,
-        )
-        .to(
-          ".arena",
-          { rotationX: 0, rotationY: 0, scale: 1, duration: 1.2 },
-          71.6,
-        )
-        .to(".arena", { autoAlpha: 0, duration: 1.5 }, 72);
-
-      // Twelve court tiles turn edge-on, then hand off to the accordion folds.
-      const pleats = get(".pleat");
-      const prints = get(".print");
-      const target = prints.map((el) => ({
-        x: el.offsetLeft - w / 2,
-        y: el.offsetTop - h / 2,
-        width: el.offsetWidth,
-        height: el.offsetHeight,
-      }));
-      get(".fragments i").forEach((el, i) => {
-        const col = Math.floor(i / 4),
-          row = i % 4,
-          p = target[col];
-        const lag = (row + col) * 0.22;
-        tl.fromTo(
-          el,
-          {
-            width: courtW / 3 + 1,
-            height: courtH / 4 + 1,
-            x: ((col - 1.5) * courtW) / 3,
-            y: ((row - 2) * courtH) / 4,
-            autoAlpha: 0,
-          },
-          { autoAlpha: 1, duration: 1 },
-          71.6,
-        )
-          .to(
-            el,
-            {
-              backgroundColor:
-                col === 0 ? "#eceae1" : col === 1 ? "#345af6" : "#a9bad3",
-              z: 280 * Math.sin((i + 1) * 0.9),
-              rotationY: (col - 1) * 38,
-              rotationX: (row - 1.5) * 36,
-              rotation: (col - 1) * -22,
-              x:
-                (col - 1) * w * 0.33 -
-                courtW / 6 +
-                Math.sin(row * 1.4) * w * 0.058,
-              y: (row - 2) * h * 0.19,
-              duration: 3.5,
-            },
-            73 + lag,
-          )
-          .to(
-            el,
-            {
-              z: 0,
-              rotation: 0,
-              x: p.x,
-              y: p.y + (row * p.height) / 4,
-              width: p.width,
-              height: p.height / 4,
-              rotationY: 0,
-              rotationX: row % 2 ? 75 : -75,
-              duration: 4,
-            },
-            76.5 + lag,
-          )
-          .to(el, { autoAlpha: 0, duration: 1.2 }, 80 + lag)
-          .fromTo(
-            pleats[i],
-            { rotationX: row % 2 ? 80 : -80, autoAlpha: 0 },
-            { rotationX: 0, autoAlpha: 1, duration: 3.5 },
-            79.5 + lag,
-          );
-      });
-      tl.fromTo(
-        ".collection",
-        { rotationX: 32, scale: 0.88 },
-        { rotationX: 0, scale: 1, duration: 5, ease: "back.out(1)" },
-        79,
-      )
-        .from(".purchase", { autoAlpha: 0, y: 30, duration: 3 }, 81)
-        .to(".purchase", { autoAlpha: 0, y: 18, duration: 2 }, 92)
-        .to(
-          ".print",
-          {
-            yPercent: (i) => (i === 1 ? -6 : 4),
-            rotation: (i) => (i - 1) * 8,
-            duration: 1.7,
-            ease: "sine.inOut",
-          },
-          90.3,
-        )
-        .to(
-          ".print",
-          {
-            x: (i) => -target[i].x - target[i].width / 2,
-            rotationY: (i) => (i - 1) * 72,
-            rotation: 0,
-            yPercent: 0,
-            scale: 0.65,
-            duration: 3.8,
-          },
-          92,
-        )
-        .to(
-          ".aperture",
-          { clipPath: "inset(49.95% 0% 49.95% 0%)", duration: 3.6 },
-          94,
-        )
-        .to(".film-rule", { autoAlpha: 1, duration: 1 }, 96.6)
-        .to(
-          ".film-rule",
-          { y: -h * 0.14, rotation: -3, autoAlpha: 0, duration: 2.4 },
-          97.6,
-        )
-        .fromTo(
-          stage,
-          { clipPath: "inset(0% 0% 0% 0%)" },
-          { clipPath: "inset(0% 0% 65% 0%)", duration: 3 },
-          97,
-        );
+        .set(".rig", { autoAlpha: 0 }, 36)
+        .to(".contour-stage", { autoAlpha: 0, duration: 6 }, 48);
+      soundcheck(tl, slim);
+      sunrise(tl, w, h, slim);
+      toAlbum(tl, root, w, h, slim);
     }, root);
   }
   compose();
@@ -759,4 +448,140 @@ export function exhibition(root: HTMLElement, change: (i: number) => void) {
     relax.kill();
     gsap.killTweensOf(camera);
   };
+}
+
+type Timeline = gsap.core.Timeline;
+function soundcheck(tl: Timeline, slim: boolean) {
+  tl.fromTo(
+    ".beat-stage",
+    { autoAlpha: 0, rotationX: 64, rotation: -24, scale: 0.36, xPercent: -50, yPercent: -25 },
+    {
+      autoAlpha: 1,
+      rotationX: 0,
+      rotation: slim ? -3 : -7,
+      scale: 1,
+      yPercent: -50,
+      duration: 6,
+      ease: "power3.out",
+    },
+    36,
+  )
+    .to(".beat-stage", { rotation: 2, duration: 9, ease: "sine.inOut" }, 42)
+    .to(".beat-stage", { xPercent: slim ? -50 : -104, rotation: 0, yPercent: -60, duration: 4 }, 51)
+    .to(".beat-stage", { rotationX: 80, scale: 0.75, yPercent: 2, autoAlpha: 0, duration: 4 }, 54)
+    .fromTo(
+      ".run-stage",
+      { clipPath: "inset(72% 0% 28% 0%)" },
+      { clipPath: "inset(0% 0% 0% 0%)", duration: 5.6 },
+      52.8,
+    )
+    .fromTo(".run-stage", { autoAlpha: 0 }, { autoAlpha: 1, duration: 1 }, 52.8)
+    .set(".run-stage", { autoAlpha: 0 }, 79);
+}
+function sunrise(tl: Timeline, w: number, h: number, slim: boolean) {
+  const diameter = slim ? Math.min(w * 0.48, h * 0.27) : Math.min(w * 0.28, h * 0.4);
+  const scale = (2.6 * Math.hypot(w, h)) / diameter;
+  tl.fromTo(
+    ".moon-wipe",
+    { width: diameter, height: diameter, xPercent: -50, yPercent: -50, scale: 1, autoAlpha: 0 },
+    { autoAlpha: 1, duration: 1.6 },
+    71.8,
+  )
+    .to(".moon-wipe", { scale, duration: 6.4, ease: "power2.inOut" }, 73)
+    .to(".registration", { color: "#19191c", duration: 1.5 }, 76)
+    .to(".registration i", { backgroundColor: "#17171755", duration: 1.5 }, 76)
+    .fromTo(
+      ".wave-stage",
+      { autoAlpha: 0, scale: 0.52, rotation: -22, xPercent: slim ? 10 : 17, yPercent: slim ? -12 : -9 },
+      {
+        autoAlpha: 1,
+        scale: 1,
+        rotation: 0,
+        xPercent: 0,
+        yPercent: 0,
+        duration: 5.4,
+        ease: "power3.out",
+      },
+      76,
+    );
+}
+// Motion moves the sleeve and its track. Project the remaining flight into
+// the sleeve's local axes so the only record ends at its native position.
+function followTrack(track: HTMLElement, w: number, h: number) {
+  const sleeve = track.closest(".sleeve")!;
+  const album = track.closest(".album")!;
+  const disc = track.querySelector<HTMLElement>(".lp")!;
+  const place = gsap.quickSetter(disc, "css");
+  return (remaining: number) => {
+    if (!remaining) return place({ x: 0, y: 0 });
+    const rect = track.getBoundingClientRect();
+    // Aim for the landing position, not the sleeve still below the viewport.
+    const scrollLeft = Math.max(0, album.getBoundingClientRect().top);
+    const dx = remaining * (w / 2 - rect.left - rect.width / 2);
+    const dy = remaining * (h / 2 - rect.top - rect.height / 2)
+      - (1 - remaining) * scrollLeft;
+    const transform = getComputedStyle(sleeve).transform;
+    const { a, b } = new DOMMatrix(transform === "none" ? undefined : transform);
+    place({ x: a * dx + b * dy, y: a * dy - b * dx });
+  };
+}
+
+function toAlbum(tl: Timeline, root: HTMLElement, w: number, h: number, slim: boolean) {
+  const album = root.nextElementSibling!;
+  const track = album.querySelector<HTMLElement>(".record-track")!;
+  const disc = track.querySelector(".lp")!;
+  const scale = Math.min(w * (slim ? 0.55 : 0.34), h * 0.56) / track.offsetWidth;
+  const place = followTrack(track, w, h);
+  const flight = { remaining: 1 };
+  tl.fromTo(disc,
+    { autoAlpha: 0, x: 0, y: 0, scale: scale * 0.32, rotation: -150 },
+    { autoAlpha: 1, scale, rotation: -110, duration: 4 }, 89.8)
+    .to(".wave-stage", { yPercent: -80, rotation: 22, autoAlpha: 0, duration: 4.5 }, 90)
+    .to(disc, { rotation: 0, scale: 1, duration: 5.6 }, 94)
+    .to(flight, {
+      remaining: 0, duration: 10.2, ease: "power2.inOut",
+      onUpdate: () => place(flight.remaining),
+    }, 89.8)
+    .fromTo(album.querySelectorAll(".album-head, figcaption"),
+      { autoAlpha: 0 }, { autoAlpha: 1, duration: 2.6 }, 96.2)
+    .fromTo(album,
+      { "--jacket-x": "-150%", "--liner-inset": "100%" },
+      { "--jacket-x": "0%", "--liner-inset": "0%", duration: 2.6 }, 97.4);
+}
+
+// Let the two words drift apart as the next scene takes their place.
+function sceneType(
+  tl: Timeline,
+  wall: string,
+  title: HTMLElement[],
+  start: number,
+  end: number,
+  i: number,
+) {
+  const direction = (n: number) => (i === 3 && n === 1 ? 1 : -1);
+  const caption = wall + " .caption > *";
+  tl.fromTo(
+    title,
+    { xPercent: (n) => direction(n) * 35, autoAlpha: 0, rotation: i === 2 ? -4 : 0 },
+    { xPercent: 0, autoAlpha: 1, rotation: 0, duration: 4.8, ease: "power3.out", stagger: 0.5 },
+    start + 0.45,
+  )
+    .fromTo(
+      caption,
+      { autoAlpha: 0, y: 12 },
+      { autoAlpha: 1, y: 0, duration: 2, stagger: 0.4 },
+      start + 2,
+    )
+    .to(
+      title,
+      {
+        xPercent: (n) => direction(n) * 48,
+        autoAlpha: 0,
+        duration: 3.5,
+        stagger: 0.4,
+        ease: "power2.inOut",
+      },
+      end - 4.4,
+    )
+    .to(caption, { autoAlpha: 0, y: 10, duration: 2 }, end - 3.8);
 }

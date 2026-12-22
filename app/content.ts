@@ -7,8 +7,8 @@ export const email = "sh.muhammad.itn1@gmail.com";
 export const github = "https://github.com/Mr-Shodiyorov";
 export const socials = {
   GitHub: github,
-  Instagram: "https://instagram.com/_sh_shodiyorov/",
-  Telegram: "https://t.me/ryomenixx",
+  Instagram: "https://www.instagram.com/sh_shodiyorovs/",
+  Telegram: "https://t.me/inconnune",
 };
 export const spotify =
   "https://open.spotify.com/playlist/0Cd45hEBnvV2KEJGybPsKm?si=1a9de2fa32ea4f03";

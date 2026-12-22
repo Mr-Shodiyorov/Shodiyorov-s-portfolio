@@ -487,7 +487,6 @@ export default function Portfolio({
         </div>
         <Gallery lang={lang} initialId={initialId} />
         <Capabilities lang={lang} />
-        <AboutPaperEdge />
         <Story lang={lang} />
         <AboutPaperEdge exit />
         <Footer lang={lang} />

@@ -77,7 +77,7 @@ export function contours(root: HTMLElement) {
     frame = 0;
     if (!ctx || !visible || document.hidden) return;
     const t = film.cue;
-    if (t < 2 || t >= 99) {
+    if (t < 2 || t >= 54) {
       ctx.clearRect(0, 0, w, h);
       return;
     }
