@@ -405,7 +405,7 @@ export function exhibition(root: HTMLElement, change: (i: number) => void) {
         .to(".contour-stage", { autoAlpha: 0, duration: 6 }, 48);
       soundcheck(tl, slim);
       sunrise(tl, w, h, slim);
-      toAlbum(tl, root, w, h, slim);
+      toAlbum(tl, root);
     }, root);
   }
   compose();
@@ -505,48 +505,23 @@ function sunrise(tl: Timeline, w: number, h: number, slim: boolean) {
       76,
     );
 }
-// Motion moves the sleeve and its track. Project the remaining flight into
-// the sleeve's local axes so the only record ends at its native position.
-function followTrack(track: HTMLElement, w: number, h: number) {
-  const sleeve = track.closest(".sleeve")!;
-  const album = track.closest(".album")!;
-  const disc = track.querySelector<HTMLElement>(".lp")!;
-  const place = gsap.quickSetter(disc, "css");
-  return (remaining: number) => {
-    if (!remaining) return place({ x: 0, y: 0 });
-    const rect = track.getBoundingClientRect();
-    // Aim for the landing position, not the sleeve still below the viewport.
-    const scrollLeft = Math.max(0, album.getBoundingClientRect().top);
-    const dx = remaining * (w / 2 - rect.left - rect.width / 2);
-    const dy = remaining * (h / 2 - rect.top - rect.height / 2)
-      - (1 - remaining) * scrollLeft;
-    const transform = getComputedStyle(sleeve).transform;
-    const { a, b } = new DOMMatrix(transform === "none" ? undefined : transform);
-    place({ x: a * dx + b * dy, y: a * dy - b * dx });
-  };
-}
+// The real About panel scrolls over the sticky shop. Its rule starts at
+// the paper edge and settles under the heading before the portrait arrives.
+function toAlbum(tl: Timeline, root: HTMLElement) {
+  const album = root.nextElementSibling;
+  const heading = album?.querySelector<HTMLElement>(".album-head");
+  if (!(album instanceof HTMLElement) || !heading) return;
 
-function toAlbum(tl: Timeline, root: HTMLElement, w: number, h: number, slim: boolean) {
-  const album = root.nextElementSibling!;
-  const track = album.querySelector<HTMLElement>(".record-track")!;
-  const disc = track.querySelector(".lp")!;
-  const scale = Math.min(w * (slim ? 0.55 : 0.34), h * 0.56) / track.offsetWidth;
-  const place = followTrack(track, w, h);
-  const flight = { remaining: 1 };
-  tl.fromTo(disc,
-    { autoAlpha: 0, x: 0, y: 0, scale: scale * 0.32, rotation: -150 },
-    { autoAlpha: 1, scale, rotation: -110, duration: 4 }, 89.8)
-    .to(".wave-stage", { yPercent: -80, rotation: 22, autoAlpha: 0, duration: 4.5 }, 90)
-    .to(disc, { rotation: 0, scale: 1, duration: 5.6 }, 94)
-    .to(flight, {
-      remaining: 0, duration: 10.2, ease: "power2.inOut",
-      onUpdate: () => place(flight.remaining),
-    }, 89.8)
-    .fromTo(album.querySelectorAll(".album-head, figcaption"),
-      { autoAlpha: 0 }, { autoAlpha: 1, duration: 2.6 }, 96.2)
-    .fromTo(album,
-      { "--jacket-x": "-150%", "--liner-inset": "100%" },
-      { "--jacket-x": "0%", "--liner-inset": "0%", duration: 2.6 }, 97.4);
+  const ruleTravel = heading.getBoundingClientRect().bottom - album.getBoundingClientRect().top;
+  tl.fromTo(
+    heading,
+    { "--rule-y": `${-ruleTravel}px`, "--rule-ink": "#2549d8" },
+    { "--rule-y": "0px", "--rule-ink": "#15151540", duration: 3.8, ease: "power3.out" },
+    87.5,
+  )
+    .to(".wave-stage", { yPercent: -9, duration: 9, ease: "none" }, 88)
+    .to(".wave-stage", { opacity: 0, duration: 3.5 }, 93.5)
+    .set(".wave-stage", { visibility: "hidden" }, 100);
 }
 
 // Let the two words drift apart as the next scene takes their place.

@@ -9,7 +9,7 @@ import {
   useReducedMotion,
   type MotionStyle,
 } from "motion/react";
-import { useRef, useEffect, useState } from "react";
+import { useRef, useEffect, useState, type CSSProperties } from "react";
 import { ArrowUpRight, Disc3, RotateCw } from "lucide-react";
 import { languages, copy, Language, spotify, studio } from "./content";
 
@@ -108,24 +108,30 @@ export function AboutPaperEdge({ exit = false }: { exit?: boolean }) {
 export function Story({ lang }: { lang: Language }) {
   const [back, flip] = useState(false);
   const section = useRef<HTMLElement>(null);
+  const portrait = useRef<HTMLElement>(null);
+  const liner = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion(),
     visible = useInView(section);
   const { scrollYProgress } = useScroll({
     target: section,
     offset: ["start end", "end start"],
   });
-  const { scrollYProgress: arrival } = useScroll({
+  const { scrollYProgress: title } = useScroll({
     target: section,
-    offset: ["start 94%", "start 48%"],
+    offset: ["start 78%", "start 45%"],
   });
-  const titleY = useTransform(arrival, [0, 1], ["42%", "0%"]);
-  const titleOpacity = useTransform(arrival, [0, 0.25, 1], [0, 0.3, 1]);
+  const { scrollYProgress: print } = useScroll({
+    target: portrait,
+    offset: ["start 95%", "start 58%"],
+  });
+  const { scrollYProgress: notes } = useScroll({
+    target: liner,
+    offset: ["start 99%", "start 65%"],
+  });
+  const ink = useTransform(print, [0, 0.14, 1], [1, 1, 0]);
+  const sleeveX = useTransform(print, [0, 1], ["-9%", "0%"]);
+  const sleeveScale = useTransform(print, [0, 1], [0.92, 1]);
   const rotation = useTransform(scrollYProgress, [0, 0.5, 1], [-13, -5, 3]);
-  const discX = useTransform(
-    scrollYProgress,
-    [0, 0.46, 1],
-    ["0%", "39%", "47%"],
-  );
   const t = languages[lang],
     c = copy[lang],
     bio = t.about.description.split("<br />");
@@ -141,9 +147,26 @@ export function Story({ lang }: { lang: Language }) {
       <div className="album-head">
         <motion.h2
           className="album-heading"
-          style={{ y: titleY, opacity: titleOpacity }}
+          aria-label={c.nav[1]}
+          style={{ "--title-reveal": reduced ? 1 : title } as MotionStyle}
         >
-          <KineticPixelText>{c.nav[1]}</KineticPixelText>
+          <span className="album-title-mask" aria-hidden>
+            <KineticPixelText>
+              {() => c.nav[1].split(" ").map((word, i) => (
+                <span className="album-title-word" key={i}>
+                  {Array.from(word).map((char, j) => (
+                    <span
+                      className="pixel-letter"
+                      key={j}
+                      style={{ "--letter-order": Math.min(i * 3 + j, 10) } as CSSProperties}
+                    >
+                      {char}
+                    </span>
+                  ))}
+                </span>
+              ))}
+            </KineticPixelText>
+          </span>
         </motion.h2>
         <div className="album-switch">
           {[a, b].map((name, i) => (
@@ -158,25 +181,21 @@ export function Story({ lang }: { lang: Language }) {
         </div>
       </div>
       <div className="album-spread">
-        <figure>
+        <figure ref={portrait}>
           <motion.button
             className="sleeve"
             aria-label={label}
             aria-pressed={back}
             onClick={() => flip((v) => !v)}
-            style={{ rotate: reduced ? -4 : rotation }}
+            style={reduced ? { rotate: -4 } : { rotate: rotation, x: sleeveX, scale: sleeveScale }}
           >
-            <motion.span
-              className="record-track"
-              style={{ x: reduced ? "39%" : discX }}
-              aria-hidden
-            >
+            <span className="record-track" aria-hidden>
               <span className="lp">
                 <span className="grooves">
                   <span>Sh.</span>
                 </span>
               </span>
-            </motion.span>
+            </span>
             <motion.span
               className="jacket"
               animate={{ rotateY: back ? 180 : 0 }}
@@ -197,6 +216,7 @@ export function Story({ lang }: { lang: Language }) {
                 />
                 <span className="cover-stamp">Sh.</span>
                 <span className="album-print">SHODIYOROV</span>
+                <motion.span className="album-ink" aria-hidden style={{ scaleX: reduced ? 0 : ink }} />
               </span>
               <span className="back-art" aria-hidden>
                 <span>{studio[lang].fuel}</span>
@@ -227,11 +247,8 @@ export function Story({ lang }: { lang: Language }) {
         </figure>
         <motion.div
           className="liner"
-          key={String(back)}
-          initial={reduced ? false : { opacity: 0, y: 22 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.55 }}
+          ref={liner}
+          style={{ "--notes-reveal": reduced || back ? 1 : notes } as MotionStyle}
         >
           <div className="press-info">
             <span>{back ? b : a}</span>

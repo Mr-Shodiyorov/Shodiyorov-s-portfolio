@@ -44,10 +44,18 @@ html::-webkit-scrollbar,
   justify-content: space-between;
 }
 .album-head {
-  border-bottom: 1px solid #15151540;
-  padding-bottom: 26px;
+  position: relative;
+  padding-bottom: 27px;
   gap: 20px;
   flex-wrap: wrap;
+}
+.album-head::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-bottom: 1px solid var(--rule-ink, #15151540);
+  transform: translateY(var(--rule-y, 0px));
+  pointer-events: none;
 }
 .album-head h2 {
   font:
@@ -55,6 +63,53 @@ html::-webkit-scrollbar,
     serif;
   letter-spacing: -0.072em;
   text-transform: uppercase;
+}
+.album-title-mask .pixel-text {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.18em;
+}
+.album-title-word {
+  overflow: clip;
+  padding-block: 0.16em;
+  margin-block: -0.16em;
+}
+.album-title-word > span {
+  --lift: clamp(0, calc((var(--title-reveal, 1) - var(--letter-order) * 0.028) * 1.45), 1);
+  display: inline-block;
+  transform: translateY(calc((1 - var(--lift)) * 115%));
+}
+.album-ink {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: repeating-radial-gradient(circle at 78% 50%, #ffffff26 0 1px, transparent 2px 12px), var(--accent);
+  transform-origin: right;
+  pointer-events: none;
+}
+.liner > :is(.press-info, h3, p) {
+  --line-reveal: clamp(0, calc((var(--notes-reveal, 1) - var(--entry-delay, 0)) * 1.8), 1);
+  clip-path: inset(0 -4% calc((1 - var(--line-reveal)) * 100%) -4%);
+  transform: translateY(calc((1 - var(--line-reveal)) * 0.7em));
+}
+.liner > h3 {
+  --entry-delay: 0.16;
+}
+.liner > p {
+  --entry-delay: 0.36;
+}
+.liner:focus-within {
+  --notes-reveal: 1 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .album-title-word > span,
+  .liner > :is(.press-info, h3, p) {
+    clip-path: none;
+    transform: none;
+  }
+  .album-ink {
+    display: none;
+  }
 }
 .album-switch {
   gap: 30px;
@@ -120,6 +175,7 @@ html::-webkit-scrollbar,
 .record-track {
   pointer-events: none;
   inset: 2%;
+  translate: 39% 0;
   width: 96%;
   height: 96%;
 }
