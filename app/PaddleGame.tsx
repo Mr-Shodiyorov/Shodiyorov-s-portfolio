@@ -78,9 +78,16 @@ export function PaddleGame({ active, lang, reduced }: DemoProps) {
       last = performance.now(),
       key = 0;
     const clamp = (v: number) => Math.min(0.89, Math.max(0.11, v));
+    const trail = Array.from(
+      area.querySelectorAll<HTMLElement>(".rally-tail"),
+    ).map((node) => ({ node, x: p.x, y: p.y }));
+    let radius = ball.current!.offsetWidth / 2,
+      bat = left.current!.offsetWidth;
     let width = area.clientWidth,
       height = area.clientHeight;
     const observer = new ResizeObserver(() => {
+      radius = ball.current!.offsetWidth / 2;
+      bat = left.current!.offsetWidth;
       width = area.clientWidth;
       height = area.clientHeight;
     });
@@ -104,6 +111,7 @@ export function PaddleGame({ active, lang, reduced }: DemoProps) {
     const sparks = new Set<HTMLElement>();
     function impact() {
       if (reduced) return;
+      area.dispatchEvent(new Event("rally-hit", { bubbles: true }));
       for (let i = 0; i < 9; i++) {
         const dot = document.createElement("i");
         dot.className = "impact";
@@ -138,13 +146,13 @@ export function PaddleGame({ active, lang, reduced }: DemoProps) {
       );
       p.x += dt * p.vx;
       p.y += dt * p.vy;
-      const radius = ball.current!.offsetWidth / 2;
+
       const edge = radius / height;
       if (p.y < edge || p.y > 1 - edge) {
         p.y = Math.max(edge, Math.min(1 - edge, p.y));
         p.vy *= -1;
       }
-      const wall = 0.035 + (radius + left.current!.offsetWidth) / width;
+      const wall = 0.035 + (radius + bat) / width;
       const toLeft = p.vx < 0;
       if (toLeft ? p.x <= wall : p.x >= 1 - wall) {
         const diff = p.y - (toLeft ? p.left : p.right);
@@ -158,6 +166,16 @@ export function PaddleGame({ active, lang, reduced }: DemoProps) {
           setPhase(toLeft ? "loss" : "win");
           return;
         }
+      }
+      let tx = p.x,
+        ty = p.y;
+      const follow = 1 - Math.exp(-dt * 36);
+      for (const ghost of trail) {
+        ghost.x += (tx - ghost.x) * follow;
+        ghost.y += (ty - ghost.y) * follow;
+        ghost.node.style.transform = `translate(${ghost.x * width}px,${ghost.y * height}px)`;
+        tx = ghost.x;
+        ty = ghost.y;
       }
       left.current!.style.transform = "translateY(" + p.left * height + "px)";
       right.current!.style.transform = "translateY(" + p.right * height + "px)";
@@ -203,6 +221,19 @@ export function PaddleGame({ active, lang, reduced }: DemoProps) {
       <div className="bat player" ref={left} />
       <div className="bat cpu" ref={right} />
       <div className="game-ball" ref={ball} />
+      {!reduced &&
+        Array.from({ length: 5 }, (_, i) => (
+          <i
+            key={i}
+            aria-hidden
+            className="rally-tail"
+            style={{
+              animationDelay: -5 + (i + 1) * 0.034 + "s",
+              width: `calc(clamp(11px, 2.6cqw, 24px) * ${1 - (i + 1) * 0.12})`,
+              opacity: 0.55 - i * 0.1,
+            }}
+          />
+        ))}
       {running ? (
         <button className="pause-game" onClick={toggle} aria-label={t[3]}>
           <Pause size={18} />

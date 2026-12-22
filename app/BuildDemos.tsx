@@ -1,5 +1,5 @@
 "use client";
-import { useState, type CSSProperties } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import { motion, useSpring, useTransform } from "motion/react";
 import { MountainSnow, Menu, Plus, Minus, ShoppingBag } from "lucide-react";
 import type { Language } from "./content";
@@ -128,6 +128,12 @@ export function Machine({
   return (
     <div className="instrument" data-power={power}>
       <div className="mechanism" aria-hidden>
+        <motion.div
+          className="calibration"
+          style={{ rotate: reduced ? 0 : rotation }}
+        >
+          <i />
+        </motion.div>
         <div className="orbit-track">
           <i />
           <i />
@@ -252,19 +258,41 @@ function Artwork({ i }: { i: number }) {
     </div>
   );
 }
-export function Shop({ lang }: { lang: Language }) {
+export function Shop({ lang, reduced }: { lang: Language; reduced: boolean }) {
+  const shop = useRef<HTMLDivElement>(null);
+  const [parcel, send] = useState<{
+    i: number;
+    x: number;
+    y: number;
+    id: number;
+  } | null>(null);
   const [edition, setEdition] = useState(1);
   const [cart, setCart] = useState([0, 0, 0]);
   const total = cart.reduce((a, b) => a + b, 0);
   const qty = cart[edition],
     t = words[lang];
   function change(d: number) {
+    // Reuse the artwork itself for the print-to-bag handoff.
+    if (d > 0 && !reduced && shop.current) {
+      const source = shop.current
+        .querySelectorAll(".print-position")
+        [edition].getBoundingClientRect();
+      const dest = shop.current
+        .querySelector(".purchase > span > svg")!
+        .getBoundingClientRect();
+      send({
+        i: edition,
+        x: source.x + source.width / 2 - dest.x - dest.width / 2,
+        y: source.y + source.height / 2 - dest.y - dest.height / 2,
+        id: performance.now(),
+      });
+    }
     setCart((prev) =>
       prev.map((n, i) => (i === edition ? Math.max(0, n + d) : n)),
     );
   }
   return (
-    <div className="editions">
+    <div className="editions" ref={shop}>
       <div className="collection" role="group" aria-label={t[10]}>
         {designs.map((name, i) => (
           <button
@@ -291,6 +319,32 @@ export function Shop({ lang }: { lang: Language }) {
       </div>
       <div className="purchase">
         <span aria-live="polite">
+          {parcel && (
+            <motion.i
+              className="paper-parcel"
+              aria-hidden
+              key={parcel.id}
+              initial={{ x: parcel.x, y: parcel.y, opacity: 0, scale: 1 }}
+              animate={{
+                x: [parcel.x, parcel.x * 0.84, parcel.x * 0.35, 0, 0],
+                y: [parcel.y, parcel.y - 28, parcel.y * 0.52, 0, 0],
+                rotate: [0, 14, -15, 0, 0],
+                rotateY: [0, 0, 60, 0, 0],
+                scale: [1, 1.16, 0.65, 0.16, 0.01],
+                opacity: [0, 1, 1, 1, 0],
+              }}
+              transition={{
+                duration: 1.55,
+                times: [0, 0.2, 0.62, 0.9, 1],
+                ease: "easeInOut",
+              }}
+              onAnimationComplete={() =>
+                send((current) => (current?.id === parcel.id ? null : current))
+              }
+            >
+              <Artwork i={parcel.i} />
+            </motion.i>
+          )}
           <ShoppingBag size={16} aria-label={t[9]} />
           {total}　/　${total * 48}
         </span>

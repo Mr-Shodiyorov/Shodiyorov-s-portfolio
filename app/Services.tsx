@@ -39,6 +39,15 @@ function subscribe(fn: () => void) {
   m.addEventListener("change", fn);
   return () => m.removeEventListener("change", fn);
 }
+function Letters({ text }: { text: string }) {
+  return (
+    <>
+      {Array.from(text, (letter, k) => (
+        <b key={k}>{letter}</b>
+      ))}
+    </>
+  );
+}
 function Label({ lang, i }: { lang: Language; i: number }) {
   const title =
     lang === "en" && i === 3 ? "Online stores" : copy[lang].services[i];
@@ -46,8 +55,12 @@ function Label({ lang, i }: { lang: Language; i: number }) {
   return (
     <div className={"wall wall-" + i}>
       <h3 aria-label={title}>
-        <span>{title.slice(0, cut + Number(title[cut] !== " "))}</span>{" "}
-        <em>{title.slice(cut + 1)}</em>
+        <span>
+          <Letters text={title.slice(0, cut + Number(title[cut] !== " "))} />
+        </span>{" "}
+        <em>
+          <Letters text={title.slice(cut + 1)} />
+        </em>
       </h3>
       <div className="caption">
         <p>{notes[lang][i]}</p>
@@ -124,7 +137,7 @@ export function Capabilities({ lang }: { lang: Language }) {
             <Alpine key="alp" lang={lang} />,
             <Machine key="ins" lang={lang} reduced />,
             gameDemo,
-            <Shop key="shop" lang={lang} />,
+            <Shop key="shop" lang={lang} reduced />,
           ].map((demo, i) => (
             <article key={i}>
               <Label lang={lang} i={i} />
@@ -135,6 +148,17 @@ export function Capabilities({ lang }: { lang: Language }) {
       ) : (
         <div className="film-stage">
           <div className="aperture">
+            <div className="summit-backdrop" aria-hidden />
+            <div className="film-wash" aria-hidden />
+            <canvas className="contour-stage" aria-hidden />
+            <div className="shutter" aria-hidden>
+              {Array.from({ length: 16 }, (_, i) => (
+                <i
+                  key={i}
+                  style={{ backgroundPosition: (100 * i) / 15 + "% center" }}
+                />
+              ))}
+            </div>
             {heading}
             <div className="registration" aria-hidden>
               <span>{copy[lang].stack}</span>
@@ -162,7 +186,7 @@ export function Capabilities({ lang }: { lang: Language }) {
               </div>
             </div>
             <div className="shop-zone" inert={scene !== 3}>
-              <Shop lang={lang} />
+              <Shop lang={lang} reduced={false} />
             </div>
           </div>
           <div className="film-rule" />
